@@ -1,0 +1,14 @@
+{
+  "name": "spike-02-scorm-ingest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.0",
+    "multer": "^2.0.2"
+  }
+}

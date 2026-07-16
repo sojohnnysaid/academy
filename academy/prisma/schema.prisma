@@ -1,0 +1,225 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  agenticSub  String   @unique // stable `sub` claim from Agentic OAuth
+  email     String   @unique
+  name      String?
+  // LEARNER | ADMIN | SUPER_ADMIN. ADMIN_EMAILS bootstraps super admins on
+  // sign-in; other roles are assigned by super admins in /admin/users.
+  role      String   @default("LEARNER")
+  // Org hierarchy: mirrors Agentic's people-data model (managerEmail pointer;
+  // reports are derived by inverting the edge). Managers can see reporting
+  // data for their whole subtree.
+  managerId String?
+  createdAt DateTime @default(now())
+
+  manager User?  @relation("OrgReports", fields: [managerId], references: [id], onDelete: SetNull)
+  reports User[] @relation("OrgReports")
+
+  enrollments Enrollment[]
+  attempts    Attempt[]
+  awards      Award[]
+  approverEntries Approver[] @relation("ApproverUser")
+}
+
+// Governance: teams own courses and learning paths. Approvers/delegates set
+// at the team level cascade to all content in the team unless a path or
+// course overrides or adjusts them.
+model Team {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  courses Course[]
+  paths   LearningPath[]
+}
+
+// One row per approver (or delegate) at a given scope. scopeId points at a
+// Team, LearningPath, or Course depending on scopeType (no FK — rows are
+// pruned in the delete actions). At PATH/COURSE scope with INHERIT mode,
+// action=ADD extends and action=REMOVE subtracts from the inherited set;
+// with OVERRIDE mode only that scope's ADD rows apply. Delegates
+// (delegateForUserId set) can approve on behalf of that principal and are
+// only effective while the principal is an effective approver.
+model Approver {
+  id                String   @id @default(uuid())
+  scopeType         String // TEAM | PATH | COURSE
+  scopeId           String
+  domain            String // CONTENT | AWARD
+  action            String   @default("ADD") // ADD | REMOVE
+  userId            String
+  delegateForUserId String?
+  createdAt         DateTime @default(now())
+
+  user User @relation("ApproverUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([scopeType, scopeId, domain, userId, action, delegateForUserId])
+  @@index([scopeType, scopeId])
+}
+
+model Course {
+  id         String   @id @default(uuid())
+  title      String
+  schema     String? // e.g. "ADL SCORM 2004 3rd Edition"
+  storageKey String // storage prefix of extracted package
+  launchHref String
+  items      Json?
+  tags       Json? // string[] admin-managed labels for filtering
+  createdAt  DateTime @default(now())
+
+  // Optional completion threshold: when enabled, an attempt also counts as
+  // completed once measured progress reaches completionPercent (1-100).
+  // Disabled by default for new courses.
+  completionPercentEnabled Boolean @default(false)
+  completionPercent        Int     @default(80)
+
+  // Governance
+  teamId              String?
+  status              String    @default("DRAFT") // DRAFT | IN_REVIEW | APPROVED | DEPRECATED
+  freshness           String? // GREEN | YELLOW | RED (null = unrated)
+  freshnessNote       String?
+  freshnessUpdatedAt  DateTime?
+  freshnessUpdatedBy  String? // user email or agent identifier, e.g. "agent:agentic"
+  // INHERIT: use team/path approvers ± this course's ADD/REMOVE rows.
+  // OVERRIDE: use only this course's ADD rows.
+  contentApproverMode String    @default("INHERIT")
+  awardApproverMode   String    @default("INHERIT")
+
+  team      Team?      @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  pathItems PathItem[]
+  attempts  Attempt[]
+}
+
+model LearningPath {
+  id          String  @id @default(uuid())
+  title       String // doubles as `pathName` for the certificate
+  description String?
+
+  // Governance (see Course for field semantics)
+  teamId              String?
+  status              String    @default("DRAFT")
+  freshness           String?
+  freshnessNote       String?
+  freshnessUpdatedAt  DateTime?
+  freshnessUpdatedBy  String?
+  contentApproverMode String    @default("INHERIT")
+  awardApproverMode   String    @default("INHERIT")
+
+  team        Team?        @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  items       PathItem[]
+  enrollments Enrollment[]
+  certRules   CertRule[]
+}
+
+model PathItem {
+  id       String  @id @default(uuid())
+  pathId   String
+  courseId String
+  order    Int
+  required Boolean @default(true)
+
+  path   LearningPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  course Course       @relation(fields: [courseId], references: [id])
+
+  @@unique([pathId, order])
+  @@unique([pathId, courseId])
+}
+
+model Enrollment {
+  id          String    @id @default(uuid())
+  userId      String
+  pathId      String
+  enrolledAt  DateTime  @default(now())
+  completedAt DateTime?
+
+  user User         @relation(fields: [userId], references: [id])
+  path LearningPath @relation(fields: [pathId], references: [id])
+
+  @@unique([userId, pathId])
+}
+
+// One row per user × course; full CMI JSON kept for audit, hot fields
+// extracted as columns for queries and rule evaluation.
+model Attempt {
+  id               String    @id @default(uuid())
+  userId           String
+  courseId         String
+  completionStatus String    @default("not attempted")
+  successStatus    String?
+  scoreScaled      Float?
+  totalTimeSec     Int       @default(0)
+  suspendData      String?
+  cmi              Json?
+  // Multi-SCO courses: per-SCO CMI keyed by manifest item identifier, plus
+  // the SCO the learner was last in (for resume).
+  scoCmi           Json?
+  currentScoId     String?
+  startedAt        DateTime  @default(now())
+  completedAt      DateTime?
+  updatedAt        DateTime  @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+  @@index([userId, completionStatus])
+}
+
+// COURSE_SET: complete all listed courses. MILESTONE: stat threshold.
+model BadgeRule {
+  id        String  @id @default(uuid())
+  name      String
+  kind      String // COURSE_SET | MILESTONE
+  courseIds Json? // for COURSE_SET
+  statKey   String? // for MILESTONE, e.g. "coursesCompleted"
+  threshold Int?
+  role      String // badging service params
+  tier      String
+  title     String? // optional verbatim credential-name override
+  active    Boolean @default(true)
+
+  awards Award[]
+}
+
+model CertRule {
+  id     String  @id @default(uuid())
+  pathId String
+  role   String
+  tier   String
+  active Boolean @default(true)
+
+  path   LearningPath @relation(fields: [pathId], references: [id])
+  awards Award[]
+}
+
+model Award {
+  id           String   @id @default(uuid())
+  userId       String
+  kind         String // badge | cert
+  badgeRuleId  String?
+  certRuleId   String?
+  // For manual grants (no rule): badging params stored on the award itself.
+  role         String?
+  tier         String?
+  title        String? // badge title / cert pathName override
+  reason       String? // shown to the learner, e.g. "Awarded for SKO 2026 demo"
+  credentialId String   @unique
+  assertion    Json?
+  awardedAt    DateTime @default(now())
+
+  user      User       @relation(fields: [userId], references: [id])
+  badgeRule BadgeRule? @relation(fields: [badgeRuleId], references: [id])
+  certRule  CertRule?  @relation(fields: [certRuleId], references: [id])
+
+  @@unique([userId, badgeRuleId])
+  @@unique([userId, certRuleId])
+}

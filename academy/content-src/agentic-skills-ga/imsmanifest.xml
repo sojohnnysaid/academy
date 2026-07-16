@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="agentic_skills_ga_manifest" version="1.0"
+          xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 3rd Edition</schemaversion>
+  </metadata>
+  <organizations default="agentic_skills_ga_org">
+    <organization identifier="agentic_skills_ga_org">
+      <title>Agentic Skills — From GitHub to Every Seller</title>
+      <item identifier="agentic_skills_ga_item" identifierref="agentic_skills_ga_resource">
+        <title>Agentic Skills — From GitHub to Every Seller</title>
+        <item identifier="sec_why"><title>Why Skills</title></item>
+        <item identifier="sec_library"><title>The Skill Library</title></item>
+        <item identifier="sec_github"><title>Import from GitHub</title></item>
+        <item identifier="sec_chat"><title>Use It in Chat</title></item>
+        <item identifier="sec_govern"><title>Govern It</title></item>
+        <item identifier="sec_quiz"><title>Quiz</title></item>
+        <item identifier="sec_finish"><title>Finish &amp; Score</title></item>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="agentic_skills_ga_resource" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="course.js"/>
+      <file href="styles.css"/>
+      <file href="assets/agentic-logo2.svg"/>
+      <file href="assets/compose.svg"/>
+      <file href="assets/search-2.svg"/>
+      <file href="assets/agent-4.svg"/>
+      <file href="assets/plus.svg"/>
+      <file href="assets/arrow-up.svg"/>
+      <file href="assets/mic-2.svg"/>
+      <file href="assets/github.svg"/>
+      <file href="assets/skill.svg"/>
+      <file href="assets/upload.svg"/>
+      <file href="assets/go-link.svg"/>
+      <file href="assets/message-with-sparkles-3.svg"/>
+      <file href="assets/tool-sparkles.svg"/>
+      <file href="assets/book-open-4.svg"/>
+      <file href="assets/users-4.svg"/>
+      <file href="assets/tool-2.svg"/>
+      <file href="assets/settings-2.svg"/>
+    </resource>
+  </resources>
+</manifest>

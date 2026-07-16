@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inside the Agentic UI — Interactive Tour</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ======= Course chrome ======= -->
+<header class="chrome">
+  <div class="chrome-title">
+    <span class="chrome-logo"><img src="assets/agentic-logo2.svg" alt="Agentic" /></span>
+    <div>
+      <h1>Inside the Agentic UI</h1>
+      <p>An interactive tour of the product — click, type, and configure to earn your score</p>
+    </div>
+  </div>
+  <div class="chrome-progress">
+    <span id="score-pill" class="score-pill">0 / 15 pts</span>
+    <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    <span id="progress-pct">0%</span>
+  </div>
+</header>
+
+<nav class="stepper" id="stepper">
+  <button data-section="0" class="active">Welcome</button>
+  <button data-section="1">Home &amp; Navigation</button>
+  <button data-section="2">Search</button>
+  <button data-section="3">Results Page</button>
+  <button data-section="4">Admin: Models</button>
+  <button data-section="5">Finish</button>
+</nav>
+
+<main>
+
+<!-- ======= Section 0: Welcome ======= -->
+<section class="panel" data-panel="0">
+  <div class="prose">
+    <h2>Welcome to the Agentic UI tour</h2>
+    <p>This isn't a slideshow — it's a working mock of the Agentic web app. You'll explore the real interface layout, type an actual query, read a results page, and then step into the <strong>Admin console</strong> to set permissions on an AI model.</p>
+    <div class="intro-video-wrap">
+      <video id="intro-video" controls preload="metadata" src="intro.mp4"></video>
+      <p class="hint" id="video-status">▶ Watch the intro video to the end to earn your first point.</p>
+    </div>
+    <ul class="task-legend">
+      <li><strong>Intro video</strong> — watch it all the way through <em>(1 pt)</em></li>
+      <li><strong>Home &amp; Navigation</strong> — find 5 key regions of the home page <em>(5 pts)</em></li>
+      <li><strong>Search</strong> — type a query and pick a suggestion <em>(2 pts)</em></li>
+      <li><strong>Results Page</strong> — explore tabs, a result card, and filters <em>(3 pts)</em></li>
+      <li><strong>Admin: Models</strong> — open the Admin console, enable a model, and restrict it to departments <em>(4 pts)</em></li>
+    </ul>
+    <p>Every action you take is reported live to your LMS as a scored interaction. Ready?</p>
+    <button class="btn primary" data-next>Start the tour</button>
+  </div>
+</section>
+
+<!-- ======= Section 1: Home & Navigation (guided hotspots) ======= -->
+<section class="panel" data-panel="1" hidden>
+  <div class="coach" id="coach-1">
+    <p id="coach-1-text">Click the highlighted area to learn about it.</p>
+    <span class="coach-count" id="coach-1-count">0 / 5 found</span>
+  </div>
+
+  <div class="agentic-app" id="home-app">
+    <!-- Left nav -->
+    <aside class="gnav" data-hotspot="nav" tabindex="0">
+      <div class="gnav-logo"><img class="agentic-mark" src="assets/agentic-logo2.svg" alt="Agentic" /></div>
+      <div class="gnav-items">
+        <div class="gnav-item active"><img class="gi" src="assets/compose.svg" alt="" /> New chat</div>
+        <div class="gnav-item"><img class="gi" src="assets/search-2.svg" alt="" /> Search</div>
+        <div class="gnav-item"><img class="gi" src="assets/book-open-4.svg" alt="" /> Library</div>
+        <div class="gnav-item"><img class="gi" src="assets/agent-4.svg" alt="" /> Agents</div>
+        <div class="gnav-item"><img class="gi" src="assets/users-4.svg" alt="" /> People</div>
+      </div>
+      <div class="gnav-section">Projects</div>
+      <div class="gnav-section">Meeting notes</div>
+      <div class="gnav-section">Chat history</div>
+      <div class="gnav-spacer"></div>
+      <div class="gnav-user" data-hotspot="usermenu" tabindex="0">
+        <span class="avatar">A</span>
+        <span>Alex Rivera</span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="gmain">
+      <div class="greeting" data-hotspot="greeting" tabindex="0">Good morning, Alex</div>
+
+      <div class="searchbox-wrap" data-hotspot="searchbox" tabindex="0">
+        <div class="searchbox static">
+          <img class="ci" src="assets/plus.svg" alt="" />
+          <span class="sb-placeholder">Create, ask, or search anything</span>
+          <span class="composer-right">
+            <img class="ci" src="assets/mic-2.svg" alt="" />
+            <span class="send-btn"><img src="assets/arrow-up.svg" alt="" /></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="feed" data-hotspot="feed" tabindex="0">
+        <div class="feed-tabs">
+          <span class="feed-tab active">Suggested</span>
+          <span class="feed-tab">Recent</span>
+          <span class="feed-tab">Mentions</span>
+          <span class="feed-tab">Trending</span>
+        </div>
+        <div class="feed-cards">
+          <div class="feed-card">
+            <img class="dsi" src="assets/gdrive4.svg" alt="Google Drive" />
+            <div><strong>Q3 Planning Doc</strong><br /><small>Google Drive · Updated yesterday</small></div>
+          </div>
+          <div class="feed-card">
+            <img class="dsi" src="assets/confluence3.svg" alt="Confluence" />
+            <div><strong>Engineering Onboarding</strong><br /><small>Confluence · Trending in your team</small></div>
+          </div>
+          <div class="feed-card">
+            <img class="dsi" src="assets/slack2.svg" alt="Slack" />
+            <div><strong>#launch-updates</strong><br /><small>Slack · 3 mentions of you</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="home-next" data-next disabled>Continue to Search</button>
+  </div>
+</section>
+
+<!-- ======= Section 2: Search (live typing) ======= -->
+<section class="panel" data-panel="2" hidden>
+  <div class="coach">
+    <p><strong>Try it yourself.</strong> Type <em>time off</em> (or anything, 3+ characters) into the search box, then click a suggestion. Agentic autocompletes with documents, people, and your recent queries — all permission-aware.</p>
+    <span class="coach-count" id="coach-2-count">0 / 2 done</span>
+  </div>
+
+  <div class="agentic-app slim">
+    <div class="gmain centered">
+      <div class="greeting">Good morning, Alex</div>
+      <div class="searchbox-wrap wide">
+        <div class="searchbox live" id="live-searchbox">
+          <img class="ci" src="assets/plus.svg" alt="" />
+          <input id="query-input" type="text" placeholder="Create, ask, or search anything" autocomplete="off" />
+          <span class="composer-right">
+            <img class="ci" src="assets/mic-2.svg" alt="" />
+            <span class="send-btn"><img src="assets/arrow-up.svg" alt="" /></span>
+          </span>
+        </div>
+        <div class="autocomplete" id="autocomplete" hidden>
+          <div class="ac-row" data-suggest="history"><span class="ac-icon">🕘</span><span>time off policy</span><small class="ac-kind">Recent search</small></div>
+          <div class="ac-row" data-suggest="doc"><img class="dsi" src="assets/confluence3.svg" alt="" /><span><strong>PTO &amp; Time Off Policy</strong></span><small class="ac-kind">Confluence · People Ops</small></div>
+          <div class="ac-row" data-suggest="doc2"><img class="dsi" src="assets/gdrive4.svg" alt="" /><span>Holiday Calendar 2026</span><small class="ac-kind">Google Drive</small></div>
+          <div class="ac-row" data-suggest="person"><span class="avatar sm">P</span><span>Priya Shah</span><small class="ac-kind">People Ops Lead</small></div>
+          <div class="ac-row" data-suggest="operator"><img class="ac-glyph" src="assets/search-2.svg" alt="" /><span>app:confluence time off</span><small class="ac-kind">Filter by app</small></div>
+        </div>
+      </div>
+      <p class="hint" id="typing-hint">The search box is the heart of Agentic — one query searches every connected app at once.</p>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="search-next" data-next disabled>Continue to Results</button>
+  </div>
+</section>
+
+<!-- ======= Section 3: Results page ======= -->
+<section class="panel" data-panel="3" hidden>
+  <div class="coach">
+    <p>This is the results page for <strong>“time off policy”</strong>. Explore all three highlighted regions: the <strong>app tabs</strong>, a <strong>result card</strong>, and the <strong>filter column</strong>.</p>
+    <span class="coach-count" id="coach-3-count">0 / 3 explored</span>
+  </div>
+
+  <div class="agentic-app">
+    <aside class="gnav mini">
+      <div class="gnav-logo"><img class="agentic-mark" src="assets/agentic-logo2.svg" alt="Agentic" /></div>
+    </aside>
+    <div class="gmain serp">
+      <div class="searchbox live serp-box">
+        <img class="ci" src="assets/search-2.svg" alt="" />
+        <input type="text" value="time off policy" readonly />
+      </div>
+
+      <div class="serp-tabs" data-hotspot="tabs" tabindex="0">
+        <span class="serp-tab active">All</span>
+        <span class="serp-tab"><img class="dsi xs" src="assets/confluence3.svg" alt="" /> Confluence</span>
+        <span class="serp-tab"><img class="dsi xs" src="assets/slack2.svg" alt="" /> Slack</span>
+        <span class="serp-tab"><img class="dsi xs" src="assets/gdrive4.svg" alt="" /> Google Drive</span>
+        <span class="serp-tab"><img class="dsi xs" src="assets/jira3.svg" alt="" /> Jira</span>
+      </div>
+
+      <div class="serp-body">
+        <div class="serp-results">
+          <div class="ai-answer">
+            <div class="ai-badge">✦ AI Answer</div>
+            <p>Acme Inc offers <strong>unlimited PTO</strong> with manager approval. Requests go through Workday; holidays follow the regional calendar. <small>Sources: PTO &amp; Time Off Policy, #people-ops</small></p>
+          </div>
+
+          <div class="result-card" data-hotspot="result" tabindex="0">
+            <img class="dsi lg" src="assets/confluence3.svg" alt="" />
+            <div class="result-main">
+              <div class="result-title">PTO &amp; Time Off Policy</div>
+              <div class="result-meta">Priya Shah · Confluence · People Ops · Updated 3 days ago</div>
+              <div class="result-snippet">All full-time employees are eligible for unlimited paid <mark>time off</mark>. Submit requests at least two weeks in advance for…</div>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <img class="dsi lg" src="assets/slack2.svg" alt="" />
+            <div class="result-main">
+              <div class="result-title">#people-ops</div>
+              <div class="result-meta">Slack · 12 replies · Last activity 2h ago</div>
+              <div class="result-snippet">“Reminder — <mark>time off</mark> requests for the holiday season are due Friday…”</div>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <img class="dsi lg" src="assets/gdrive4.svg" alt="" />
+            <div class="result-main">
+              <div class="result-title">Holiday Calendar 2026</div>
+              <div class="result-meta">People Ops · Google Drive · Updated last week</div>
+              <div class="result-snippet">Company holidays and regional observances for all Acme offices…</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="serp-filters" data-hotspot="filters" tabindex="0">
+          <div class="filter-title">Filter by app</div>
+          <label><input type="checkbox" /> <img class="dsi xs" src="assets/confluence3.svg" alt="" /> Confluence <small>14</small></label>
+          <label><input type="checkbox" /> <img class="dsi xs" src="assets/slack2.svg" alt="" /> Slack <small>9</small></label>
+          <label><input type="checkbox" /> <img class="dsi xs" src="assets/gdrive4.svg" alt="" /> Google Drive <small>6</small></label>
+          <label><input type="checkbox" /> <img class="dsi xs" src="assets/jira3.svg" alt="" /> Jira <small>2</small></label>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="serp-next" data-next disabled>Continue to Admin Console</button>
+  </div>
+</section>
+
+<!-- ======= Section 4: Admin console — Models ======= -->
+<section class="panel" data-panel="4" hidden>
+  <div class="coach">
+    <p id="admin-coach-text"><strong>Your mission:</strong> open your user menu, launch the <strong>Admin console</strong>, go to <strong>Models</strong>, and set permissions on Claude 4.5 Sonnet — enable it and restrict it to the Engineering and Support departments.</p>
+    <span class="coach-count" id="coach-4-count">0 / 4 done</span>
+  </div>
+
+  <!-- Step 0: back on the home page — open the user menu -->
+  <div class="agentic-app" id="admin-entry">
+    <aside class="gnav">
+      <div class="gnav-logo"><img class="agentic-mark" src="assets/agentic-logo2.svg" alt="Agentic" /></div>
+      <div class="gnav-items">
+        <div class="gnav-item active"><img class="gi" src="assets/compose.svg" alt="" /> New chat</div>
+        <div class="gnav-item"><img class="gi" src="assets/search-2.svg" alt="" /> Search</div>
+        <div class="gnav-item"><img class="gi" src="assets/book-open-4.svg" alt="" /> Library</div>
+        <div class="gnav-item"><img class="gi" src="assets/agent-4.svg" alt="" /> Agents</div>
+        <div class="gnav-item"><img class="gi" src="assets/users-4.svg" alt="" /> People</div>
+      </div>
+      <div class="gnav-spacer"></div>
+      <div class="usermenu-anchor">
+        <div class="usermenu-popup" id="usermenu-popup" hidden>
+          <div class="um-profile"><span class="avatar">A</span><div><strong>Alex Rivera</strong><br /><small>Go to your profile</small></div></div>
+          <div class="um-divider"></div>
+          <button class="um-item" id="open-admin-console"><img class="gi" src="assets/tool-2.svg" alt="" /> Admin console</button>
+          <button class="um-item" disabled><img class="gi" src="assets/settings-2.svg" alt="" /> Your settings</button>
+          <div class="um-divider"></div>
+          <button class="um-item" disabled>Sign out</button>
+        </div>
+        <div class="gnav-user" id="admin-avatar">
+          <span class="avatar">A</span>
+          <div><span>Alex Rivera</span><br /><small class="hint">Admin</small></div>
+        </div>
+      </div>
+    </aside>
+    <div class="gmain centered">
+      <div class="greeting">Good evening, Alex</div>
+      <div class="searchbox-wrap wide">
+        <div class="searchbox static">
+          <img class="ci" src="assets/plus.svg" alt="" />
+          <span class="sb-placeholder">Create, ask, or search anything</span>
+          <span class="composer-right">
+            <img class="ci" src="assets/mic-2.svg" alt="" />
+            <span class="send-btn"><img src="assets/arrow-up.svg" alt="" /></span>
+          </span>
+        </div>
+      </div>
+      <p class="hint">You're an admin here — your avatar in the bottom-left shows an <strong>Admin</strong> badge. Click it.</p>
+    </div>
+  </div>
+
+  <!-- Step A: models list -->
+  <div class="agentic-app admin" id="admin-models">
+    <aside class="gnav admin-nav">
+      <div class="admin-title">Admin console</div>
+      <div class="gnav-item sm">Get started</div>
+      <div class="gnav-item sm">Dashboard</div>
+      <div class="gnav-item sm">Usage</div>
+      <div class="gnav-heading">Platform</div>
+      <div class="gnav-item sm">Data sources</div>
+      <div class="gnav-item sm active">Models</div>
+      <div class="gnav-item sm">Assistant</div>
+      <div class="gnav-item sm">Actions</div>
+      <div class="gnav-heading">Users and permissions</div>
+      <div class="gnav-item sm">User roles</div>
+      <div class="gnav-item sm">People data</div>
+      <div class="gnav-item sm">Audit logs</div>
+    </aside>
+
+    <div class="gmain admin-main">
+      <div class="admin-header">
+        <div>
+          <h2 class="admin-h2">Models</h2>
+          <p class="admin-sub">Manage the AI models available to your company</p>
+        </div>
+        <button class="btn ghost">Advanced settings</button>
+      </div>
+
+      <div class="admin-toolbar">
+        <input class="admin-search" type="text" placeholder="Search models..." />
+        <select class="admin-filter"><option>Filter by capability</option></select>
+      </div>
+
+      <div class="admin-grid">
+        <div class="model-groups">
+          <div class="model-group">
+            <div class="model-group-head"><strong>OpenAI</strong>
+              <button class="kebab" disabled>⋯</button>
+            </div>
+            <div class="model-row"><span>GPT-4o</span><span class="cap">Agentic · Large</span><span class="on-pill">On</span><span class="dept">All departments</span></div>
+            <div class="model-row"><span>GPT-4o Mini</span><span class="cap">Fast agentic · Small</span><span class="on-pill">On</span><span class="dept">All departments</span></div>
+          </div>
+
+          <div class="model-group" id="anthropic-group">
+            <div class="model-group-head"><strong>Anthropic</strong>
+              <button class="kebab" id="anthropic-kebab" data-hotspot-admin="kebab" title="More options">⋯</button>
+              <div class="kebab-menu" id="anthropic-menu" hidden>
+                <button id="manage-models-btn">Manage models</button>
+              </div>
+            </div>
+            <div class="model-empty" id="anthropic-empty">No models enabled. Use Manage models to turn one on.</div>
+            <div class="model-row" id="anthropic-row" hidden><span>Claude 4.5 Sonnet</span><span class="cap">Agentic · Large</span><span class="on-pill">On</span><span class="dept" id="anthropic-row-dept">2 selected</span></div>
+          </div>
+
+          <div class="model-group">
+            <div class="model-group-head"><strong>Google</strong>
+              <button class="kebab" disabled>⋯</button>
+            </div>
+            <div class="model-row"><span>Gemini 2.5 Flash</span><span class="cap">Fast agentic</span><span class="on-pill">On</span><span class="dept">All departments</span></div>
+          </div>
+        </div>
+
+        <aside class="default-models">
+          <div class="filter-title">Default models</div>
+          <div class="dm-slot"><small>Agentic engine (required)</small><span>GPT-4o</span></div>
+          <div class="dm-slot"><small>Fast agentic engine (required)</small><span>GPT-4o Mini</span></div>
+          <div class="dm-slot"><small>Large model (required)</small><span>GPT-4o</span></div>
+          <div class="dm-slot"><small>Small model (required)</small><span>GPT-4o Mini</span></div>
+          <div class="dm-slot warn"><small>Image</small><span>Not covered</span></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step B: manage models for Anthropic -->
+  <div class="agentic-app admin" id="admin-manage" hidden>
+    <aside class="gnav admin-nav">
+      <div class="admin-title">Admin console</div>
+      <div class="gnav-heading">Platform</div>
+      <div class="gnav-item sm">Data sources</div>
+      <div class="gnav-item sm active">Models</div>
+      <div class="gnav-item sm">Assistant</div>
+    </aside>
+
+    <div class="gmain admin-main">
+      <button class="backlink" id="back-to-models">← Back to Models</button>
+      <h2 class="admin-h2">Anthropic</h2>
+
+      <div class="manage-table">
+        <div class="manage-head">
+          <span>Model name</span><span>Capabilities</span><span>Status</span><span>Departments</span>
+        </div>
+        <div class="manage-row">
+          <span><strong>Claude 4.5 Sonnet</strong> <span class="premium">$ Premium</span></span>
+          <span class="cap">Agentic · Large</span>
+          <span>
+            <button class="switch" id="claude-switch" role="switch" aria-checked="false" data-hotspot-admin="switch"><span class="knob"></span></button>
+          </span>
+          <span>
+            <div class="multiselect" id="dept-select">
+              <button class="ms-toggle" id="ms-toggle" disabled>All departments ▾</button>
+              <div class="ms-menu" id="ms-menu" hidden>
+                <label><input type="checkbox" value="Engineering" /> Engineering</label>
+                <label><input type="checkbox" value="Support" /> Support</label>
+                <label><input type="checkbox" value="Sales" /> Sales</label>
+                <label><input type="checkbox" value="Marketing" /> Marketing</label>
+              </div>
+            </div>
+          </span>
+        </div>
+        <div class="manage-row dim">
+          <span><strong>Claude Haiku</strong></span>
+          <span class="cap">Fast agentic · Small</span>
+          <span><button class="switch" disabled><span class="knob"></span></button></span>
+          <span><button class="ms-toggle" disabled>All departments ▾</button></span>
+        </div>
+      </div>
+
+      <div class="manage-footer">
+        <span class="hint" id="save-hint">Turn on the model, restrict it to Engineering + Support, then save.</span>
+        <button class="btn primary" id="save-models" disabled>Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="admin-next" data-next disabled>Continue to Finish</button>
+  </div>
+</section>
+
+<!-- ======= Section 5: Finish ======= -->
+<section class="panel" data-panel="5" hidden>
+  <div class="prose">
+    <h2>Tour complete</h2>
+    <div id="finish-summary" class="finish-summary"></div>
+    <p>Your score and every interaction have been reported to the LMS. Click below to finalize your attempt.</p>
+    <button class="btn primary" id="finish-btn">Submit &amp; finish</button>
+    <p id="finish-note" class="hint" hidden>✓ Results sent to the LMS. You can close this window.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- Tooltip shown when a hotspot is discovered -->
+<div id="tooltip" class="tooltip" hidden></div>
+
+<script src="course.js"></script>
+</body>
+</html>

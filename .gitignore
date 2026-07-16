@@ -1,0 +1,17 @@
+# Reference monorepo — not part of this project
+scio/
+
+.DS_Store
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+
+# Runtime data (SCORM uploads, extracted packages, local DB)
+data/uploads/
+data/packages/
+data/*.db
+data/*.sqlite*
+tour/

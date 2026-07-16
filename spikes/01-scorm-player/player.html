@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SCORM 2004 Player Spike</title>
+<style>
+  body { font-family: system-ui; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+  header { padding: .6rem 1rem; background: #10131a; color: #eee; display: flex; gap: 1.5rem; align-items: center; }
+  header b { color: #7fd4ff; }
+  #status { font-variant-numeric: tabular-nums; }
+  button { margin-left: auto; }
+  iframe { border: 0; flex: 1; }
+</style>
+<header>
+  <span>SCORM 2004 sample</span>
+  <span id="status">loading…</span>
+  <button id="reset">Reset attempt</button>
+</header>
+<iframe id="course" title="course"></iframe>
+
+<script src="/vendor/scorm-again.js"></script>
+<script>
+(async () => {
+  const prev = await fetch('/api/attempt').then(r => r.json());
+
+  // Mount the SCORM 2004 API where the content expects to find it.
+  const api = new window.Scorm2004API({ autocommit: true, autocommitSeconds: 10, logLevel: 4 });
+  window.API_1484_11 = api;
+
+  if (prev?.cmi) {
+    // Restoring location/suspend_data lets the content resume where the learner left off.
+    api.loadFromJSON({ ...prev.cmi, entry: 'resume' });
+  }
+
+  async function persist() {
+    const cmi = api.renderCMIToJSONObject().cmi;
+    await fetch('/api/commit', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ cmi }),
+    });
+    document.getElementById('status').textContent =
+      `completion: ${cmi.completion_status} · success: ${cmi.success_status} · location: ${cmi.location || '—'} · saved ${new Date().toLocaleTimeString()}`;
+  }
+
+  api.on('Commit', persist);
+  // Content clicked Exit → Terminate fires → save final state, then hand
+  // control back to "the LMS": our results page.
+  api.on('Terminate', async () => {
+    await persist();
+    window.location.href = '/results.html';
+  });
+  window.addEventListener('beforeunload', () => {
+    // best-effort final save
+    const cmi = api.renderCMIToJSONObject().cmi;
+    navigator.sendBeacon('/api/commit', new Blob([JSON.stringify({ cmi })], { type: 'application/json' }));
+  });
+
+  document.getElementById('reset').onclick = async () => {
+    await fetch('/api/reset', { method: 'POST' });
+    location.reload();
+  };
+
+  document.getElementById('status').textContent = prev ? 'resuming previous attempt…' : 'new attempt';
+  document.getElementById('course').src = '/content/sample/index.html'; // point at an extracted sample package
+})();
+</script>

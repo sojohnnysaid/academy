@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Badging Integration Spike — Trophy Wall</title>
+<style>
+  body { font-family: system-ui; max-width: 980px; margin: 2.5rem auto; line-height: 1.5; padding: 0 1rem; }
+  fieldset { border: 1px solid #ddd; border-radius: 10px; display: flex; gap: .8rem; flex-wrap: wrap; align-items: end; padding: 1rem 1.2rem; }
+  label { display: flex; flex-direction: column; font-size: .85rem; color: #555; gap: .2rem; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+  .award { border: 1px solid #e2e2e2; border-radius: 12px; padding: 1rem; }
+  .award iframe { width: 100%; height: 360px; border: 0; }
+  .meta { font-size: .85rem; color: #666; }
+  details { margin-top: .5rem; }
+  pre { font-size: .7rem; overflow: auto; max-height: 220px; background: #f7f7f8; padding: .6rem; border-radius: 8px; }
+</style>
+<h1>Simulate course completion → award</h1>
+<p>This stands in for the LMS awarding engine: pick what was "earned", the server
+calls the badging service, stores the credential, and it appears on the wall.</p>
+<fieldset>
+  <label>Recipient <input id="recipient" value="John Yzaguirre"></label>
+  <label>Email <input id="email" value="john.yzaguirre@agentic.com"></label>
+  <label>Role <select id="role"></select></label>
+  <label>Tier <select id="tier"></select></label>
+  <label>Kind <select id="kind"><option value="badge">Badge (course set)</option><option value="cert">Certificate (learning path)</option></select></label>
+  <label>Path name (certs) <input id="pathName" placeholder="e.g. Enterprise Graph-RAG Onboarding"></label>
+  <label>Title override (one-offs) <input id="title" placeholder="e.g. MCP Tooling Champion"></label>
+  <button id="award">Award it</button>
+  <button id="reset">Reset wall</button>
+</fieldset>
+<div id="err" style="color:#b3261e"></div>
+<h2>Trophy wall</h2>
+<div class="wall" id="wall">Loading…</div>
+
+<script>
+async function init() {
+  const cat = await fetch('/api/catalog').then(r => r.json());
+  const roles = cat.ROLES ?? cat.roles ?? [];
+  const tiers = cat.TIERS ?? cat.tiers ?? [];
+  document.getElementById('role').innerHTML =
+    roles.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+  document.getElementById('tier').innerHTML =
+    tiers.map(t => `<option value="${t.id}">${t.name} (${t.metal})</option>`).join('');
+  await refresh();
+}
+
+async function refresh() {
+  const awards = await fetch('/api/awards').then(r => r.json());
+  document.getElementById('wall').innerHTML = awards.length === 0
+    ? '<p>Nothing earned yet.</p>'
+    : awards.slice().reverse().map(a => `
+      <div class="award">
+        ${a.kind === 'cert'
+          ? `<img src="${a.certUrl}" style="width:100%" alt="certificate">`
+          : `<iframe src="${a.embedUrl}" title="badge"></iframe>`}
+        <div class="meta">${a.credentialId} · awarded ${new Date(a.awardedAt).toLocaleString()}</div>
+        <details><summary>Open Badges JSON</summary><pre>${JSON.stringify(a.assertion, null, 2)}</pre></details>
+      </div>`).join('');
+}
+
+document.getElementById('award').onclick = async () => {
+  document.getElementById('err').textContent = '';
+  const body = {
+    recipient: document.getElementById('recipient').value,
+    email: document.getElementById('email').value,
+    role: document.getElementById('role').value,
+    tier: document.getElementById('tier').value,
+    kind: document.getElementById('kind').value,
+    pathName: document.getElementById('pathName').value.trim() || undefined,
+    title: document.getElementById('title').value.trim() || undefined,
+  };
+  const res = await fetch('/api/award', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  if (!res.ok) document.getElementById('err').textContent = (await res.json()).error;
+  await refresh();
+};
+document.getElementById('reset').onclick = async () => { await fetch('/api/reset', { method: 'POST' }); await refresh(); };
+init();
+</script>

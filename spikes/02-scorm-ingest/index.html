@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SCORM Ingest Spike — Admin Upload</title>
+<style>
+  body { font-family: system-ui; max-width: 760px; margin: 3rem auto; line-height: 1.5; }
+  .drop { border: 2px dashed #aaa; border-radius: 12px; padding: 2.5rem; text-align: center; color: #666; }
+  .drop.over { border-color: #2b7de9; color: #2b7de9; background: #f2f7ff; }
+  .course { border: 1px solid #ddd; border-radius: 10px; padding: 1rem 1.4rem; margin-top: 1rem; }
+  .course h3 { margin: 0 0 .3rem; }
+  .meta { color: #666; font-size: .9rem; }
+  .item { margin-left: 1em; color: #444; font-size: .95rem; }
+  .error { color: #b3261e; margin-top: 1rem; }
+</style>
+<h1>Upload a SCORM 2004 package</h1>
+<div class="drop" id="drop">
+  Drag a .zip here, or
+  <input type="file" id="file" accept=".zip">
+</div>
+<div class="error" id="error"></div>
+<h2>Course catalog</h2>
+<div id="catalog">Loading…</div>
+
+<script>
+const drop = document.getElementById('drop');
+const errEl = document.getElementById('error');
+
+async function refresh() {
+  const courses = await fetch('/api/courses').then(r => r.json());
+  document.getElementById('catalog').innerHTML = courses.length === 0
+    ? '<p>No courses yet.</p>'
+    : courses.map(c => `
+      <div class="course">
+        <h3>${c.title}</h3>
+        <div class="meta">${c.schema} · ${c.itemCount} items · from ${c.originalFilename}
+          · uploaded ${new Date(c.uploadedAt).toLocaleString()}</div>
+        ${c.items.filter(i => i.depth > 0 || i.launchHref).slice(0, 8).map(i =>
+          `<div class="item" style="padding-left:${i.depth}em">• ${i.title}</div>`).join('')}
+        <p><a href="${c.launchUrl}" target="_blank">Open launch page ↗</a></p>
+      </div>`).join('');
+}
+
+async function send(file) {
+  errEl.textContent = '';
+  const fd = new FormData();
+  fd.append('package', file);
+  const res = await fetch('/api/upload', { method: 'POST', body: fd });
+  const body = await res.json();
+  if (!res.ok) errEl.textContent = body.error;
+  await refresh();
+}
+
+document.getElementById('file').onchange = (e) => e.target.files[0] && send(e.target.files[0]);
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); e.dataTransfer.files[0] && send(e.dataTransfer.files[0]); };
+refresh();
+</script>

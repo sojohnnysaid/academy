@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Course Results — SCORM spike</title>
+<style>
+  body { font-family: system-ui; max-width: 640px; margin: 3rem auto; line-height: 1.6; }
+  .card { border: 1px solid #ddd; border-radius: 12px; padding: 1.5rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  h1 { margin-top: 0; }
+  .headline { font-size: 1.25rem; margin: 1rem 0; }
+  dt { font-weight: 600; color: #555; margin-top: .8rem; }
+  dd { margin: 0; font-size: 1.1rem; }
+  .pill { display: inline-block; padding: .15rem .7rem; border-radius: 999px; font-weight: 600; }
+  .good { background: #e6f7ea; color: #157f3d; }
+  .bad { background: #fdeaea; color: #b3261e; }
+  .neutral { background: #eef1f5; color: #444; }
+  a { display: inline-block; margin-top: 1.2rem; }
+</style>
+<div class="card">
+  <h1>Course results</h1>
+  <div class="headline" id="headline"></div>
+  <dl id="out">Loading…</dl>
+  <a href="/player.html">← Back to course</a>
+</div>
+<script>
+(async () => {
+  const rec = await fetch('/api/attempt').then(r => r.json());
+  const out = document.getElementById('out');
+  if (!rec?.cmi) { out.textContent = 'You haven\u2019t started this course yet.'; return; }
+  const c = rec.cmi;
+
+  const finished = c.completion_status === 'completed';
+  const quiz = c.success_status === 'passed' ? 'passed'
+             : c.success_status === 'failed' ? 'failed'
+             : null;
+  const scorePct = c.score?.scaled !== undefined && c.score?.scaled !== ''
+    ? Math.round(parseFloat(c.score.scaled) * 100) + '%'
+    : null;
+
+  // ISO-8601 duration (e.g. PT1H2M30S) → "1h 2m 30s"
+  function humanTime(iso) {
+    const m = /PT(?:(\d+)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?/.exec(iso || '');
+    if (!m) return null;
+    const parts = [];
+    if (m[1]) parts.push(m[1] + 'h');
+    if (m[2]) parts.push(Math.floor(m[2]) + 'm');
+    if (m[3]) parts.push(Math.floor(m[3]) + 's');
+    return parts.length ? parts.join(' ') : 'under a second';
+  }
+
+  document.getElementById('headline').textContent = finished
+    ? (quiz === 'passed' ? '🎉 You finished the course and passed the quiz.'
+       : quiz === 'failed' ? 'You finished the course, but didn\u2019t pass the quiz. You can retake it.'
+       : 'You finished the course.')
+    : 'You\u2019re partway through this course — your progress is saved.';
+
+  const pill = (text, cls) => `<span class="pill ${cls}">${text}</span>`;
+  const rows = [
+    ['Course progress', finished ? pill('Finished', 'good') : pill('In progress', 'neutral')],
+    quiz ? ['Quiz result', quiz === 'passed' ? pill('Passed', 'good') : pill('Not passed', 'bad')] : null,
+    scorePct ? ['Quiz score', scorePct] : null,
+    ['Time spent', humanTime(c.total_time) || 'not reported'],
+    ['Last saved', new Date(rec.savedAt).toLocaleString()],
+  ].filter(Boolean);
+  out.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+})();
+</script>

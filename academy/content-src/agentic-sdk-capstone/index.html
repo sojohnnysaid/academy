@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Extensibility &amp; the Agentic SDK — Developer Capstone</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ======= Course chrome ======= -->
+<header class="chrome">
+  <div class="chrome-title">
+    <span class="chrome-logo"><img src="assets/agentic-logo2.svg" alt="Agentic" /></span>
+    <div>
+      <h1>Extensibility &amp; the Agentic SDK</h1>
+      <p>Developer capstone — take an agent from the Agentic UI into your own app</p>
+    </div>
+  </div>
+  <div class="chrome-progress">
+    <span id="score-pill" class="score-pill">0 / 13 pts</span>
+    <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    <span id="progress-pct">0%</span>
+  </div>
+</header>
+
+<nav class="stepper" id="stepper">
+  <button data-section="0" class="active">Brief</button>
+  <button data-section="1">1 · Find the Agent</button>
+  <button data-section="2">2 · Client API Token</button>
+  <button data-section="3">3 · Wire the SDK</button>
+  <button data-section="4">4 · Ship It</button>
+  <button data-section="5">Finish</button>
+</nav>
+
+<main>
+
+<!-- ======= Section 0: Brief ======= -->
+<section class="panel" data-panel="0">
+  <div class="prose">
+    <h2>Your capstone brief</h2>
+    <div class="brief-card">
+      <p><strong>From:</strong> Dana Cho — Head of Support, Acme Inc<br />
+      <strong>To:</strong> You — Platform Engineering</p>
+      <p>"Our team built a <strong>Support Copilot</strong> agent in Agentic's Agent Builder. It drafts replies to customer tickets using our Confluence runbooks and past Slack threads, and it's already great <em>inside Agentic</em>. But agents live where the work happens — we need it <strong>inside AcmeDesk</strong>, our ticketing app, so agents stop tab-switching. Can you wire it in this sprint?"</p>
+    </div>
+    <p>Agentic is extensible by design: any agent you build in the UI can be called from your own applications through the <strong>Client API</strong> and the official SDKs (<code>@agenticwork/api-client</code> for TypeScript, <code>agentic-api-client</code> for Python). To ship this you will:</p>
+    <ul class="task-legend">
+      <li><strong>Find the Agent</strong> — open the agent library and grab the Support Copilot's agent ID from its URL <em>(3 pts)</em></li>
+      <li><strong>Client API Token</strong> — in the Admin console, create a client API token scoped to <code>AGENTS</code> <em>(5 pts)</em></li>
+      <li><strong>Wire the SDK</strong> — drop the token and agent ID into AcmeDesk's codebase and run it <em>(3 pts)</em></li>
+      <li><strong>Ship It</strong> — watch AcmeDesk call your agent on a live ticket <em>(2 pts)</em></li>
+    </ul>
+    <p>The Agentic screens ahead are mocks, but every navigation path, label, and API shape is the real thing. Every step is reported to your LMS as a scored interaction.</p>
+    <button class="btn primary" data-next>Accept the brief</button>
+  </div>
+</section>
+
+<!-- ======= Section 1: Agent library — find the agent ID ======= -->
+<section class="panel" data-panel="1" hidden>
+  <div class="coach">
+    <p id="coach-1-text"><strong>Step 1:</strong> Every agent's ID is the last segment of its URL: <code>/chat/agents/{agentId}</code>. Open <strong>Agents</strong> in the left nav, open <strong>Support Copilot</strong>, then copy its ID from the address bar.</p>
+    <span class="coach-count" id="coach-1-count">0 / 3 done</span>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-bar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar" id="urlbar-1">app.agentic.com/</span>
+    </div>
+
+    <div class="agentic-app flat">
+      <aside class="gnav">
+        <div class="gnav-logo"><img class="agentic-mark" src="assets/agentic-logo2.svg" alt="Agentic" /></div>
+        <div class="gnav-items">
+          <div class="gnav-item"><img class="gi" src="assets/compose.svg" alt="" /> New chat</div>
+          <div class="gnav-item"><img class="gi" src="assets/search-2.svg" alt="" /> Search</div>
+          <div class="gnav-item"><img class="gi" src="assets/book-open-4.svg" alt="" /> Library</div>
+          <div class="gnav-item" id="nav-agents" tabindex="0"><img class="gi" src="assets/agent-4.svg" alt="" /> Agents</div>
+          <div class="gnav-item"><img class="gi" src="assets/users-4.svg" alt="" /> People</div>
+        </div>
+        <div class="gnav-spacer"></div>
+        <div class="gnav-user"><span class="avatar">A</span><span>Alex Rivera</span></div>
+      </aside>
+
+      <!-- Home view -->
+      <div class="gmain centered" id="agents-home">
+        <div class="greeting">Good morning, Alex</div>
+        <div class="searchbox-wrap wide">
+          <div class="searchbox static">
+            <img class="ci" src="assets/plus.svg" alt="" />
+            <span class="sb-placeholder">Create, ask, or search anything</span>
+            <span class="composer-right">
+              <img class="ci" src="assets/mic-2.svg" alt="" />
+              <span class="send-btn"><img src="assets/arrow-up.svg" alt="" /></span>
+            </span>
+          </div>
+        </div>
+        <p class="hint">Dana said the agent lives in the agent library. Head to <strong>Agents</strong> in the nav.</p>
+      </div>
+
+      <!-- Agent library view -->
+      <div class="gmain" id="agents-library" hidden>
+        <h2 class="admin-h2" style="margin-bottom:4px">Agents</h2>
+        <p class="admin-sub">Build, discover, and run agents across your company</p>
+        <div class="agent-grid">
+          <div class="agent-card" id="agent-support-copilot" tabindex="0">
+            <div class="agent-icon">🛟</div>
+            <div>
+              <strong>Support Copilot</strong>
+              <p>Drafts ticket replies from runbooks &amp; past threads</p>
+              <small>By Dana Cho · Support · Runs daily</small>
+            </div>
+          </div>
+          <div class="agent-card dim">
+            <div class="agent-icon">📊</div>
+            <div>
+              <strong>Deal Desk Analyst</strong>
+              <p>Summarizes account health before QBRs</p>
+              <small>By Sales Ops</small>
+            </div>
+          </div>
+          <div class="agent-card dim">
+            <div class="agent-icon">📝</div>
+            <div>
+              <strong>Release Notes Writer</strong>
+              <p>Turns merged PRs into customer-facing notes</p>
+              <small>By Product</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent detail view -->
+      <div class="gmain" id="agent-detail" hidden>
+        <div class="agent-head">
+          <div class="agent-icon lg">🛟</div>
+          <div>
+            <h2 class="admin-h2" style="margin:0">Support Copilot</h2>
+            <p class="admin-sub" style="margin:2px 0 0">By Dana Cho · Shared with Support, Platform Engineering</p>
+          </div>
+          <button class="btn ghost" disabled>Run agent</button>
+        </div>
+        <div class="agent-meta">
+          <p>Instructions: <em>"Given a customer ticket, search runbooks and past tickets, then draft a reply in Acme's support voice…"</em></p>
+          <p>Tools: <strong>Company knowledge search</strong> · Output: <strong>Draft reply</strong></p>
+        </div>
+        <div class="idbox">
+          <div>
+            <small>Agent ID <span class="hint">(from the URL — the last path segment of /chat/agents/{agentId})</span></small>
+            <code id="agent-id-value">mho4lwzylcozgoc2</code>
+          </div>
+          <button class="btn" id="copy-agent-id">Copy ID</button>
+        </div>
+        <p class="hint" id="agent-copy-hint">You'll paste this into AcmeDesk's code in step 3.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s1-next" data-next disabled>Continue to Admin console</button>
+  </div>
+</section>
+
+<!-- ======= Section 2: Admin console — client API token ======= -->
+<section class="panel" data-panel="2" hidden>
+  <div class="coach">
+    <p id="coach-2-text"><strong>Step 2:</strong> AcmeDesk needs credentials. Open your user menu → <strong>Admin console</strong>, go to <strong>Platform → API tokens</strong>, switch to the <strong>Client API tokens</strong> tab, and add a token scoped to <code>AGENTS</code>. You'll get to copy it exactly once.</p>
+    <span class="coach-count" id="coach-2-count">0 / 5 done</span>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-bar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar" id="urlbar-2">app.agentic.com/</span>
+    </div>
+
+    <!-- Step 0: home, open user menu -->
+    <div class="agentic-app flat" id="token-entry">
+      <aside class="gnav">
+        <div class="gnav-logo"><img class="agentic-mark" src="assets/agentic-logo2.svg" alt="Agentic" /></div>
+        <div class="gnav-items">
+          <div class="gnav-item active"><img class="gi" src="assets/compose.svg" alt="" /> New chat</div>
+          <div class="gnav-item"><img class="gi" src="assets/search-2.svg" alt="" /> Search</div>
+          <div class="gnav-item"><img class="gi" src="assets/book-open-4.svg" alt="" /> Library</div>
+          <div class="gnav-item"><img class="gi" src="assets/agent-4.svg" alt="" /> Agents</div>
+        </div>
+        <div class="gnav-spacer"></div>
+        <div class="usermenu-anchor">
+          <div class="usermenu-popup" id="usermenu-popup" hidden>
+            <div class="um-profile"><span class="avatar">A</span><div><strong>Alex Rivera</strong><br /><small>Go to your profile</small></div></div>
+            <div class="um-divider"></div>
+            <button class="um-item" id="open-admin-console"><img class="gi" src="assets/tool-2.svg" alt="" /> Admin console</button>
+            <button class="um-item" disabled><img class="gi" src="assets/settings-2.svg" alt="" /> Your settings</button>
+            <div class="um-divider"></div>
+            <button class="um-item" disabled>Sign out</button>
+          </div>
+          <div class="gnav-user" id="admin-avatar">
+            <span class="avatar">A</span>
+            <div><span>Alex Rivera</span><br /><small class="hint">Admin</small></div>
+          </div>
+        </div>
+      </aside>
+      <div class="gmain centered">
+        <div class="greeting">Good afternoon, Alex</div>
+        <p class="hint">You have the Admin role — click your avatar in the bottom-left to open the user menu.</p>
+      </div>
+    </div>
+
+    <!-- Step 1: admin console, API tokens page -->
+    <div class="agentic-app admin flat" id="token-admin" hidden>
+      <aside class="gnav admin-nav">
+        <div class="admin-title">Admin console</div>
+        <div class="gnav-item sm">Get started</div>
+        <div class="gnav-item sm">Dashboard</div>
+        <div class="gnav-heading">Platform</div>
+        <div class="gnav-item sm">Data sources</div>
+        <div class="gnav-item sm">Models</div>
+        <div class="gnav-item sm" id="nav-api-tokens" tabindex="0">API tokens</div>
+        <div class="gnav-item sm">Actions</div>
+        <div class="gnav-heading">Users and permissions</div>
+        <div class="gnav-item sm">User roles</div>
+        <div class="gnav-item sm">Audit logs</div>
+      </aside>
+
+      <div class="gmain admin-main">
+        <!-- placeholder before API tokens is clicked -->
+        <div id="admin-placeholder">
+          <h2 class="admin-h2">Dashboard</h2>
+          <p class="admin-sub">Welcome to the Admin console. Find <strong>API tokens</strong> under the Platform section in the left nav.</p>
+        </div>
+
+        <!-- API access page -->
+        <div id="api-access-page" hidden>
+          <h2 class="admin-h2">API access</h2>
+          <div class="api-url-section">
+            <small>Your API server URL — use this as the base for all API requests to your organization.</small>
+            <code>https://acme-be.agentic.com</code>
+          </div>
+
+          <div class="token-tabs">
+            <span class="token-tab active" data-tab="indexing">Indexing API tokens</span>
+            <span class="token-tab" data-tab="client" id="client-tab" tabindex="0">Client API tokens</span>
+            <span class="token-tab" data-tab="auth">Token-based authentication</span>
+          </div>
+
+          <!-- Indexing tab (default) -->
+          <div id="tab-indexing">
+            <p class="admin-sub">Indexing tokens push documents into Agentic. That's not what AcmeDesk needs — it needs to <em>call</em> Agentic. Switch to the <strong>Client API tokens</strong> tab.</p>
+            <div class="token-empty">No API tokens yet</div>
+          </div>
+
+          <!-- Client tab -->
+          <div id="tab-client" hidden>
+            <div class="token-section">
+              <strong>OAuth Access Tokens</strong>
+              <p class="admin-sub">For secure, user-scoped API access, we recommend using OAuth tokens instead of manual API tokens. <span class="linkish">Set up OAuth</span></p>
+            </div>
+            <div class="um-divider"></div>
+            <div class="token-section">
+              <div class="token-head-row">
+                <div>
+                  <strong>Client API tokens</strong>
+                  <p class="admin-sub">Manually create API tokens for your client application to authenticate requests to the Agentic API. <span class="linkish">Learn more</span></p>
+                </div>
+                <button class="btn" id="add-token-btn">Add token</button>
+              </div>
+              <div class="token-table">
+                <div class="token-thead"><span>Description</span><span>Permissions</span><span>Scopes</span><span>Created</span><span>Expires</span></div>
+                <div class="token-trow dim"><span>Slack bot integration</span><span>User (self) - ops@acme.com</span><span>Chat</span><span>3 months ago</span><span>Dec 31, 2026</span></div>
+                <div class="token-trow" id="new-token-row" hidden><span id="new-token-desc">—</span><span>User (self) - alex@acme.com</span><span>Agents</span><span>Just now</span><span id="new-token-expiry">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Token creation modal -->
+  <div class="modal-scrim" id="token-modal" hidden>
+    <div class="modal">
+      <!-- create form -->
+      <div id="modal-create">
+        <h3>Add client API token</h3>
+        <p class="admin-sub">Create your API token. For security reasons, you won't be able to edit this token later. Please make sure this information is correct.</p>
+
+        <label class="fld">Description
+          <input type="text" id="tok-desc" placeholder="Description of the Client API token" />
+        </label>
+
+        <label class="fld">Scopes <small class="hint">Client tokens require at least one scope</small>
+          <span class="scope-pills" id="scope-pills">
+            <button class="scope-pill" data-scope="AGENTS">Agents</button>
+            <button class="scope-pill" data-scope="SEARCH">Search</button>
+            <button class="scope-pill" data-scope="CHAT">Chat</button>
+            <button class="scope-pill" data-scope="ENTITIES">Entities</button>
+          </span>
+        </label>
+
+        <div class="fld">Permissions
+          <label class="radio"><input type="radio" name="perm" value="self" checked /> User (self) - alex@acme.com</label>
+          <label class="radio"><input type="radio" name="perm" value="other" disabled /> User (other)</label>
+          <label class="radio"><input type="radio" name="perm" value="global" disabled /> Global</label>
+        </div>
+
+        <label class="fld">Expires
+          <input type="text" id="tok-expiry" placeholder="MM/DD/YYYY" />
+        </label>
+
+        <p class="hint" id="modal-hint">AcmeDesk only calls agents — select the <strong>Agents</strong> scope, describe the token, and set an expiry.</p>
+        <div class="modal-actions">
+          <button class="btn" id="modal-cancel">Cancel</button>
+          <button class="btn primary" id="modal-save" disabled>Save</button>
+        </div>
+      </div>
+
+      <!-- success -->
+      <div id="modal-success" hidden>
+        <h3>API token created</h3>
+        <p class="admin-sub">Your API token has been created. Please store this token in a safe place. This is the first and only time it will be shown to you.</p>
+        <div class="idbox tokenbox">
+          <code id="raw-token">agentic_api_0kx7…Wq2ZtR8mB4nLcVd</code>
+          <button class="btn" id="copy-token">Copy</button>
+        </div>
+        <p class="hint" id="token-copy-hint">Copy it now — the modal never shows it again.</p>
+        <div class="modal-actions">
+          <button class="btn" id="modal-close" disabled>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s2-next" data-next disabled>Continue to the code</button>
+  </div>
+</section>
+
+<!-- ======= Section 3: Code editor — wire the SDK ======= -->
+<section class="panel" data-panel="3" hidden>
+  <div class="coach">
+    <p id="coach-3-text"><strong>Step 3:</strong> You're in AcmeDesk's repo. The service module uses the official TypeScript SDK, <code>@agenticwork/api-client</code>. Paste your <strong>token</strong> into the env file and your <strong>agent ID</strong> into the service, then run the integration check.</p>
+    <span class="coach-count" id="coach-3-count">0 / 3 done</span>
+  </div>
+
+  <div class="editor-frame">
+    <div class="editor-titlebar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="editor-title">acmedesk — Acme Code</span>
+    </div>
+    <div class="editor-body">
+      <aside class="editor-tree">
+        <div class="tree-item">acmedesk/</div>
+        <div class="tree-item i1">src/</div>
+        <div class="tree-item i2">services/</div>
+        <div class="tree-item i3 active">agenticAgent.ts</div>
+        <div class="tree-item i2">views/</div>
+        <div class="tree-item i3">TicketView.tsx</div>
+        <div class="tree-item i1 active2">.env.local</div>
+        <div class="tree-item i1">package.json</div>
+      </aside>
+      <div class="editor-main">
+        <div class="editor-tabs"><span class="etab active">agenticAgent.ts</span><span class="etab">.env.local</span></div>
+        <pre class="code"><span class="c">// AcmeDesk → Agentic: run the Support Copilot agent for a ticket</span>
+<span class="k">import</span> { Agentic } <span class="k">from</span> <span class="s">"@agenticwork/api-client"</span>;
+
+<span class="k">const</span> agentic = <span class="k">new</span> Agentic({
+  apiToken: process.env.<span class="v">AGENTIC_API_TOKEN</span>,   <span class="c">// ← from .env.local</span>
+  serverURL: <span class="s">"https://acme-be.agentic.com"</span>,
+});
+
+<span class="k">export const</span> SUPPORT_COPILOT_ID = <span class="s">"</span><span class="slot" id="slot-agent-id">PASTE_AGENT_ID</span><span class="s">"</span>;
+
+<span class="k">export async function</span> draftReply(ticket: Ticket) {
+  <span class="k">const</span> run = <span class="k">await</span> agentic.agents.createRun(
+    { messages: [{ role: <span class="s">"USER"</span>, content: [{ type: <span class="s">"text"</span>, text: ticket.body }] }] },
+    SUPPORT_COPILOT_ID,
+  );
+  <span class="k">return</span> run.messages.at(-<span class="n">1</span>);
+}</pre>
+        <div class="editor-tabs env"><span class="etab active">.env.local</span></div>
+        <pre class="code env"><span class="c"># Client API token — Admin console → Platform → API tokens</span>
+<span class="v">AGENTIC_API_TOKEN</span>=<span class="slot" id="slot-token">PASTE_TOKEN</span></pre>
+
+        <div class="editor-actions">
+          <button class="btn" id="paste-token" disabled>Paste token into .env.local</button>
+          <button class="btn" id="paste-agent-id" disabled>Paste agent ID</button>
+          <button class="btn primary" id="run-check" disabled>▶ Run integration check</button>
+        </div>
+        <pre class="terminal" id="terminal" hidden></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s3-next" data-next disabled>Continue to AcmeDesk</button>
+  </div>
+</section>
+
+<!-- ======= Section 4: AcmeDesk — the agent in production ======= -->
+<section class="panel" data-panel="4" hidden>
+  <div class="coach">
+    <p id="coach-4-text"><strong>Step 4:</strong> Your change is deployed. This is AcmeDesk — click <strong>✦ Ask Support Copilot</strong> on the open ticket and watch your Agentic agent answer inside a completely different app.</p>
+    <span class="coach-count" id="coach-4-count">0 / 2 done</span>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-bar acme">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar">desk.acme.internal/tickets/48213</span>
+    </div>
+    <div class="acmedesk">
+      <aside class="acme-nav">
+        <div class="acme-logo">▲ AcmeDesk</div>
+        <div class="acme-item active">Inbox <span class="badge">12</span></div>
+        <div class="acme-item">My tickets</div>
+        <div class="acme-item">SLA watch</div>
+        <div class="acme-item">Reports</div>
+      </aside>
+      <div class="acme-main">
+        <div class="ticket-head">
+          <div>
+            <strong>#48213 — SSO login loop after password reset</strong>
+            <p class="admin-sub" style="margin:2px 0 0">Maya Torres · maya@globex.com · Priority: High · Opened 42 min ago</p>
+          </div>
+          <span class="acme-status">Open</span>
+        </div>
+        <div class="ticket-body">
+          <p>"Hi — after resetting my password, logging in through SSO just bounces me back to the sign-in page. Tried two browsers. Our whole team is blocked on this."</p>
+        </div>
+
+        <div class="ticket-toolbar">
+          <button class="btn" disabled>Reply</button>
+          <button class="btn" disabled>Add note</button>
+          <button class="btn primary glow" id="ask-copilot">✦ Ask Support Copilot</button>
+        </div>
+
+        <div class="copilot-panel" id="copilot-panel" hidden>
+          <div class="copilot-head">✦ Support Copilot <small class="hint" id="copilot-status">calling agentic.agents.createRun(…)</small></div>
+          <div class="copilot-body" id="copilot-body"></div>
+          <div class="copilot-actions" id="copilot-actions" hidden>
+            <button class="btn primary" id="insert-reply">Insert into reply</button>
+            <button class="btn" disabled>Regenerate</button>
+          </div>
+        </div>
+
+        <div class="reply-box" id="reply-box" hidden>
+          <div class="fld"><strong>Reply to Maya</strong></div>
+          <div class="reply-text" id="reply-text"></div>
+          <p class="hint">✓ Drafted by your Agentic agent, delivered by your app. That's extensibility.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s4-next" data-next disabled>Continue to Finish</button>
+  </div>
+</section>
+
+<!-- ======= Section 5: Finish ======= -->
+<section class="panel" data-panel="5" hidden>
+  <div class="prose">
+    <h2>Capstone complete</h2>
+    <div id="finish-summary" class="finish-summary"></div>
+    <p>You took an agent built in the Agentic UI and shipped it inside a separate application: agent ID from <code>/chat/agents/{agentId}</code>, a client API token from <strong>Admin console → Platform → API tokens</strong>, and a call to <code>agentic.agents.createRun</code> via <code>@agenticwork/api-client</code>.</p>
+    <p>Your score and every interaction have been reported to the LMS. Click below to finalize your attempt.</p>
+    <button class="btn primary" id="finish-btn">Submit &amp; finish</button>
+    <p id="finish-note" class="hint" hidden>✓ Results sent to the LMS. You can close this window.</p>
+  </div>
+</section>
+
+</main>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<script src="course.js"></script>
+</body>
+</html>

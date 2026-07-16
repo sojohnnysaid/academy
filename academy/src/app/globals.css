@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* Design tokens — mirrors the Agentic app design system.
+   Sources: scio typescript/web/css/{light,dark}-theme.css,
+   core/theme/tokens.ts, and agentic.com/brand-resources.
+   Dark mode works like the Agentic app: a .dark-theme class on <html>
+   overrides the same variables. */
+:root {
+  /* surfaces */
+  --theme-background: #ffffff;
+  --theme-background-light: #f6f6f6;
+  --theme-background-mid: #f0f0f0;
+  --theme-hover: #f0f0f0;
+  --theme-shell-background: linear-gradient(115deg, #eee9e8 2.97%, #e2e5ed 100%);
+
+  /* text */
+  --theme-text-primary: #1b1b1b;
+  --theme-text-secondary: #727272;
+
+  /* primary CTA (Agentic buttons are near-black pills, not blue) */
+  --theme-primary-highlight: #1b1b1b;
+  --theme-primary-hover: #404040;
+  --theme-alternate: #ffffff;
+
+  /* brand (agentic.com/brand-resources) + links */
+  --theme-brand-blue: #343ced;
+  --theme-brand-green: #d8fd49;
+  --theme-brand-ivory: #f6f3eb;
+  --theme-link: #2468fa;
+  --theme-link-hover: #1b52d4;
+
+  /* semantic */
+  --theme-error: #e02e2a;
+  --theme-error-background: #feebef;
+  --theme-error-foreground: #c22f30;
+  --theme-success: #27ae60;
+  --theme-success-background: #f1faf2;
+  --theme-success-foreground: #359a54;
+  --theme-warning-background: #fff8e5;
+  --theme-warning-text: #84440b;
+
+  /* borders */
+  --theme-border-dark: #cccccc;
+  --theme-border-light: #e5e5e5;
+  --theme-feedback-hover: #e0e0e0;
+  --theme-selected: #dbdbdb;
+
+  color-scheme: light;
+}
+
+/* Dark theme — values from scio typescript/web/css/dark-theme.css */
+.dark-theme {
+  --theme-background: #1a1a1a;
+  --theme-background-light: #242424;
+  --theme-background-mid: #2e2e2e;
+  --theme-hover: #383838;
+  --theme-shell-background: #111111;
+
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: #999999;
+
+  /* primary CTA inverts in dark mode (white pill, dark text) */
+  --theme-primary-highlight: #ffffff;
+  --theme-primary-hover: #d9d9d9;
+  --theme-alternate: #1a1a1a;
+
+  --theme-brand-blue: #aeb9f8;
+  --theme-link: #6b9fff;
+  --theme-link-hover: #8fb5ff;
+
+  --theme-error: #f39a9a;
+  --theme-error-background: #3a2222;
+  --theme-error-foreground: #f39a9a;
+  --theme-success: #7dcea0;
+  --theme-success-background: #1e3226;
+  --theme-success-foreground: #7dcea0;
+  --theme-warning-background: #3a331e;
+  --theme-warning-text: #fac748;
+
+  --theme-border-dark: #404040;
+  --theme-border-light: #2e2e2e;
+  --theme-feedback-hover: #444444;
+  --theme-selected: #4d4d4d;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--theme-background-light);
+  --color-card: var(--theme-background);
+  --color-muted: var(--theme-background-mid);
+  --color-hoverbg: var(--theme-hover);
+  --color-ink: var(--theme-text-primary);
+  --color-ink-secondary: var(--theme-text-secondary);
+  --color-ink-muted: var(--theme-text-secondary);
+  --color-primary: var(--theme-primary-highlight);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-on-primary: var(--theme-alternate);
+  --color-brand: var(--theme-brand-blue);
+  --color-accent: var(--theme-link);
+  --color-accent-hover: var(--theme-link-hover);
+  --color-line: var(--theme-border-light);
+  --color-line-strong: var(--theme-border-dark);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-heading: var(--font-dm-sans), sans-serif;
+}
+
+html {
+  /* scio's type scale is rem-based and assumes the browser default of
+     1rem = 16px (Fonts.css.ts), so bodyMedium (0.875rem) = 14px etc.
+     Overriding the root smaller shrinks the whole app below Agentic's sizes. */
+  font-size: 16px;
+}
+
+body {
+  background: var(--theme-background-light);
+  color: var(--theme-text-primary);
+  /* Agentic bodyMedium: 14px / 20px is the app-wide default */
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Agentic product headings use the same system stack as body (scio Fonts.css.ts),
+   medium weight with tightened tracking; DM Sans stays reserved for the brand
+   wordmark via .font-heading. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* App shell — mirrors scio CollapsibleNav / AppHeader */
+:root {
+  --nav-expanded-width: 260px;
+  --nav-collapsed-width: 64px;
+  /* current nav width; AppNav updates this when collapsing (like Agentic's
+     --left-nav-width) so full-bleed views can align to the content area */
+  --left-nav-width: 260px;
+  --app-header-height: 64px;
+  /* hover/active fill: primaryHighlight at 8% opacity, as in CollapsibleNav.css.ts */
+  --nav-highlight: rgb(from var(--theme-primary-highlight) r g b / 0.08);
+}
+
+.app-nav {
+  background: var(--theme-background-light);
+  box-shadow: inset -4px 0 8px -4px var(--theme-feedback-hover);
+  transition: width 220ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Course player: hide the app header entirely — the player's own compact
+   toolbar carries the title/controls, so content gets the full height.
+   Keyed off the player stage being in the DOM (no JS timing involved);
+   .in-player is also set by AppNav and kept as a fallback. */
+.in-player,
+body:has(.player-stage) {
+  --app-header-height: 0px;
+}
+.in-player .app-header,
+body:has(.player-stage) .app-header {
+  display: none;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  width: 100%;
+  padding-inline: 12px;
+  border-radius: 8px;
+  color: var(--theme-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-item svg {
+  flex-shrink: 0;
+  color: var(--theme-text-secondary);
+}
+.nav-item:hover,
+.nav-item[data-selected="true"] {
+  background: var(--nav-highlight);
+}
+.nav-item:hover svg,
+.nav-item[data-selected="true"] svg {
+  color: var(--theme-text-primary);
+}
+.nav-item .nav-label {
+  overflow: hidden;
+  transition: opacity 150ms ease;
+}
+.app-nav[data-collapsed="true"] .nav-label {
+  max-width: 0;
+  opacity: 0;
+}
+
+/* Reward celebration (player). Playful archetype: ease-out-back entrances,
+   confetti ambient layer, staggered rises. */
+.reward-backdrop {
+  animation: reward-fade 300ms ease-out both;
+}
+.reward-card {
+  animation: reward-pop 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  animation-delay: 80ms;
+}
+.reward-medallion {
+  animation: reward-medallion 500ms cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  animation-delay: 250ms;
+}
+.reward-glow {
+  background: radial-gradient(circle, rgba(246, 211, 101, 0.45), transparent 70%);
+  animation: reward-glow 2.4s ease-in-out 800ms infinite;
+}
+.reward-rise {
+  animation: reward-rise 350ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+}
+.reward-confetti {
+  animation: reward-confetti 900ms cubic-bezier(0.2, 0.6, 0.4, 1) both;
+  animation-delay: 300ms;
+}
+
+@keyframes reward-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes reward-pop {
+  from { opacity: 0; transform: scale(0.85) translateY(24px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes reward-medallion {
+  0% { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+  70% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes reward-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes reward-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reward-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--cx, 0), -120px) rotate(var(--cr, 90deg)); }
+}
+
+/* Award lightbox: backdrop fades, card zooms front and center */
+.award-lightbox {
+  animation: reward-fade 180ms ease-out both;
+}
+.award-lightbox-card {
+  animation: award-zoom 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes award-zoom {
+  from { opacity: 0; transform: scale(0.72) translateY(16px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .award-lightbox,
+  .award-lightbox-card {
+    animation: reward-fade 200ms ease-out both;
+  }
+  .award-tile,
+  .award-tile img {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reward-backdrop,
+  .reward-card,
+  .reward-medallion,
+  .reward-rise {
+    animation: reward-fade 200ms ease-out both;
+  }
+  .reward-confetti,
+  .reward-glow {
+    animation: none;
+    opacity: 0;
+  }
+}

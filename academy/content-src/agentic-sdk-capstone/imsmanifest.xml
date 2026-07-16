@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="agentic_sdk_capstone_manifest" version="1.0"
+          xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 3rd Edition</schemaversion>
+  </metadata>
+  <organizations default="agentic_sdk_capstone_org">
+    <organization identifier="agentic_sdk_capstone_org">
+      <title>Extensibility &amp; the Agentic SDK — Developer Capstone</title>
+      <item identifier="agentic_sdk_capstone_item" identifierref="agentic_sdk_capstone_resource">
+        <title>Extensibility &amp; the Agentic SDK — Developer Capstone</title>
+        <item identifier="sec_brief"><title>Capstone Brief</title></item>
+        <item identifier="sec_agent"><title>Find the Agent &amp; its ID</title></item>
+        <item identifier="sec_token"><title>Admin Console: Client API Token</title></item>
+        <item identifier="sec_code"><title>Wire the SDK</title></item>
+        <item identifier="sec_app"><title>Ship It: the Agent in AcmeDesk</title></item>
+        <item identifier="sec_finish"><title>Finish &amp; Score</title></item>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="agentic_sdk_capstone_resource" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="course.js"/>
+      <file href="styles.css"/>
+      <file href="assets/agentic-logo2.svg"/>
+      <file href="assets/compose.svg"/>
+      <file href="assets/search-2.svg"/>
+      <file href="assets/book-open-4.svg"/>
+      <file href="assets/agent-4.svg"/>
+      <file href="assets/users-4.svg"/>
+      <file href="assets/plus.svg"/>
+      <file href="assets/arrow-up.svg"/>
+      <file href="assets/mic-2.svg"/>
+      <file href="assets/tool-2.svg"/>
+      <file href="assets/settings-2.svg"/>
+    </resource>
+  </resources>
+</manifest>

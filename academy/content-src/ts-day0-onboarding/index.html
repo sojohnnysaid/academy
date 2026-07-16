@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Support — Day 0 Onboarding</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div>
+        <div class="brand-title">Agentic Academy</div>
+        <div class="brand-sub">Technical Support — Day 0</div>
+      </div>
+    </div>
+    <ol class="steps" id="step-list">
+      <li data-section="welcome"><button class="step-btn" data-goto="welcome"><span class="step-dot"></span>Welcome to Agentic Support</button></li>
+      <li data-section="checklist"><button class="step-btn" data-goto="checklist"><span class="step-dot"></span>Day 0 checklist</button></li>
+      <li data-section="howwework"><button class="step-btn" data-goto="howwework"><span class="step-dot"></span>How we work</button></li>
+      <li data-section="quiz"><button class="step-btn" data-goto="quiz"><span class="step-dot"></span>Agentic culture quick check</button></li>
+      <li data-section="finish"><button class="step-btn" data-goto="finish"><span class="step-dot"></span>Finish</button></li>
+    </ol>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Progress</span><span id="progress-pct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </nav>
+
+  <main class="content">
+    <section class="section" id="section-welcome" data-section="welcome">
+      <h1>Welcome to Agentic Support</h1>
+      <p class="lede">You're joining the Technical Support Engineering team — the admin-facing, post-sales team that keeps Agentic customers running.</p>
+      <p>As a TSE, you will:</p>
+      <ul class="feature-list">
+        <li>Troubleshoot product issues reported by customer admins</li>
+        <li>Resolve alerts and incidents affecting customer deployments</li>
+        <li>Answer configuration questions about the Agentic platform</li>
+        <li>Support datasource and integration setup</li>
+        <li>Write runbooks, RCAs, and help content so knowledge compounds</li>
+      </ul>
+      <p>This short course covers your Day 0 setup checklist, how the team works, and a quick culture check. It takes about 10 minutes.</p>
+      <div class="nav-buttons"><span></span><button class="btn primary" data-goto="checklist">Start the checklist →</button></div>
+    </section>
+
+    <section class="section" id="section-checklist" data-section="checklist" hidden>
+      <h1>Day 0 checklist</h1>
+      <p class="lede">Work through each item and check it off as you verify access. Ask your onboarding buddy or manager if anything is blocked.</p>
+      <div class="check-group" id="checklist-group">
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="zendesk-access" data-label="Zendesk (support portal) access verified"><span class="check-box"></span><span class="check-text"><strong>Zendesk access verified</strong><em>You can log in to the support portal and see the ticket queues.</em></span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="jira-confluence-access" data-label="Jira and Confluence access verified"><span class="check-box"></span><span class="check-text"><strong>Jira and Confluence access verified</strong><em>You can view support projects in Jira and open team spaces in Confluence.</em></span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="slack-channels" data-label="Slack: joined support team channels"><span class="check-box"></span><span class="check-text"><strong>Slack: joined support team channels</strong><em>You're in the core support channels and can see the shift handoff threads.</em></span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="agentic-app-access" data-label="Agentic app access verified"><span class="check-box"></span><span class="check-text"><strong>Agentic app access</strong><em>You'll use Agentic itself constantly for research — verify you can search internal knowledge.</em></span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="support-handbook" data-label="Located the Global Support Handbook"><span class="check-box"></span><span class="check-text"><strong>Located the Global Support Handbook</strong><em>Bookmark it — it's the source of truth for support processes.</em></span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="runbooks-index" data-label="Located the support runbooks index"><span class="check-box"></span><span class="check-text"><strong>Located the support runbooks index</strong><em>Runbooks are your first stop when troubleshooting known issues.</em></span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="onboarding-buddy" data-label="Met/identified your onboarding buddy"><span class="check-box"></span><span class="check-text"><strong>Met your onboarding buddy</strong><em>You know who to ping with questions during your first weeks.</em></span></label>
+      </div>
+      <div class="nav-buttons"><button class="btn" data-goto="welcome">← Back</button><button class="btn primary" data-goto="howwework">Next: How we work →</button></div>
+    </section>
+
+    <section class="section" id="section-howwework" data-section="howwework" hidden>
+      <h1>How we work</h1>
+      <p class="lede">Three principles that shape everything the support team does. Read each one and confirm you understand.</p>
+      <div class="check-group">
+        <div class="confirm-card">
+          <h3>Ticketing &amp; SLA basics</h3>
+          <p>Every customer issue lives in a ticket. Respond within SLA, and keep customers updated proactively and transparently — even when the update is "we're still investigating."</p>
+          <label class="check-item confirm"><input type="checkbox" data-kind="confirm" data-slug="sla-process" data-label="Ticketing and SLA basics: every issue lives in a ticket; respond within SLA; update customers proactively and transparently"><span class="check-box"></span><span class="check-text"><strong>I understand</strong></span></label>
+        </div>
+        <div class="confirm-card">
+          <h3>Escalation hygiene</h3>
+          <p>Support runs across global shifts, so clean handoffs matter. Document the current state before handing off, and escalate early rather than sitting on a stuck issue.</p>
+          <label class="check-item confirm"><input type="checkbox" data-kind="confirm" data-slug="escalation" data-label="Escalation hygiene: clean handoffs across global shifts; document state before handing off; escalate early"><span class="check-box"></span><span class="check-text"><strong>I understand</strong></span></label>
+        </div>
+        <div class="confirm-card">
+          <h3>Customer communication</h3>
+          <p>Stay calm under pressure, be detail-oriented, and be honest about what we know and don't know. Customers trust us because we're straight with them.</p>
+          <label class="check-item confirm"><input type="checkbox" data-kind="confirm" data-slug="customer-tone" data-label="Customer communication: calm under pressure, detail-oriented, honest about what we know and don't know"><span class="check-box"></span><span class="check-text"><strong>I understand</strong></span></label>
+        </div>
+      </div>
+      <div class="nav-buttons"><button class="btn" data-goto="checklist">← Back</button><button class="btn primary" data-goto="quiz">Next: Quick check →</button></div>
+    </section>
+
+    <section class="section" id="section-quiz" data-section="quiz" hidden>
+      <h1>Agentic culture quick check</h1>
+      <p class="lede">Four quick questions. You need 75% to pass — and you can retake it.</p>
+      <form id="quiz-form">
+        <div class="quiz-q" data-q="q1" data-correct="a" data-label="A customer reports an urgent issue you don't know how to solve. Best first move?">
+          <h3>1. A customer reports an urgent issue you don't know how to solve. What's the best first move?</h3>
+          <label class="radio-item"><input type="radio" name="quiz.q1" value="a"><span class="radio-dot"></span>Search Agentic and the runbooks, and acknowledge the customer promptly</label>
+          <label class="radio-item"><input type="radio" name="quiz.q1" value="b"><span class="radio-dot"></span>Wait to reply until you have the full answer</label>
+          <label class="radio-item"><input type="radio" name="quiz.q1" value="c"><span class="radio-dot"></span>Forward it silently to engineering</label>
+          <div class="q-feedback" hidden></div>
+        </div>
+        <div class="quiz-q" data-q="q2" data-correct="a" data-label="What's the expectation about using Agentic internally?">
+          <h3>2. What's the expectation about using Agentic internally?</h3>
+          <label class="radio-item"><input type="radio" name="quiz.q2" value="a"><span class="radio-dot"></span>Use it constantly to self-serve answers</label>
+          <label class="radio-item"><input type="radio" name="quiz.q2" value="b"><span class="radio-dot"></span>Only when ticket volume is low</label>
+          <label class="radio-item"><input type="radio" name="quiz.q2" value="c"><span class="radio-dot"></span>It's optional</label>
+          <div class="q-feedback" hidden></div>
+        </div>
+        <div class="quiz-q" data-q="q3" data-correct="a" data-label="It's the end of your shift and you have an active ticket. What do you do?">
+          <h3>3. It's the end of your shift and you have an active ticket. What do you do?</h3>
+          <label class="radio-item"><input type="radio" name="quiz.q3" value="a"><span class="radio-dot"></span>Document the current state and hand off cleanly to the next shift</label>
+          <label class="radio-item"><input type="radio" name="quiz.q3" value="b"><span class="radio-dot"></span>Leave it for tomorrow</label>
+          <label class="radio-item"><input type="radio" name="quiz.q3" value="c"><span class="radio-dot"></span>Close it and reopen it later</label>
+          <div class="q-feedback" hidden></div>
+        </div>
+        <div class="quiz-q" data-q="q4" data-correct="a" data-label="A fix shipped but the docs are stale. What do you do?">
+          <h3>4. A fix shipped but the docs are stale. What do you do?</h3>
+          <label class="radio-item"><input type="radio" name="quiz.q4" value="a"><span class="radio-dot"></span>Update the runbook / help content yourself</label>
+          <label class="radio-item"><input type="radio" name="quiz.q4" value="b"><span class="radio-dot"></span>File a ticket for someone else to fix it</label>
+          <label class="radio-item"><input type="radio" name="quiz.q4" value="c"><span class="radio-dot"></span>Ignore it</label>
+          <div class="q-feedback" hidden></div>
+        </div>
+        <div class="quiz-actions">
+          <button type="submit" class="btn primary" id="quiz-submit">Submit quiz</button>
+          <div class="quiz-score" id="quiz-score" hidden></div>
+        </div>
+      </form>
+      <div class="nav-buttons"><button class="btn" data-goto="howwework">← Back</button><button class="btn primary" data-goto="finish">Next: Finish →</button></div>
+    </section>
+
+    <section class="section" id="section-finish" data-section="finish" hidden>
+      <h1>You're set for Day 0</h1>
+      <p class="lede" id="finish-status">Complete all checklist items, confirmations, and the quiz to finish the course.</p>
+      <ul class="finish-summary" id="finish-summary"></ul>
+      <div class="nav-buttons">
+        <button class="btn" data-goto="quiz">← Back</button>
+        <button class="btn primary big" id="finish-btn" disabled>Finish course</button>
+      </div>
+      <p class="finish-done" id="finish-done" hidden>✅ Course completed and recorded. You can close this window.</p>
+    </section>
+  </main>
+</div>
+<script src="course.js"></script>
+</body>
+</html>

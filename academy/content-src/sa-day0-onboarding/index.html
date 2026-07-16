@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solutions Architect — Day 0 Onboarding</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div>
+        <div class="brand-title">Agentic Academy</div>
+        <div class="brand-sub">SA — Day 0 Onboarding</div>
+      </div>
+    </div>
+    <ol class="steps" id="steps">
+      <li data-section="0"><span class="step-dot"></span>Welcome to the SA team</li>
+      <li data-section="1"><span class="step-dot"></span>Day 0 checklist</li>
+      <li data-section="2"><span class="step-dot"></span>How we work</li>
+      <li data-section="3"><span class="step-dot"></span>Culture quick check</li>
+      <li data-section="4"><span class="step-dot"></span>Finish</li>
+    </ol>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Progress</span><span id="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </nav>
+
+  <main class="content">
+    <!-- Section 1: Welcome -->
+    <section class="panel" data-panel="0">
+      <p class="eyebrow">Section 1</p>
+      <h1>Welcome to the SA team</h1>
+      <p>Solutions Architects are the <strong>deepest technical post-sales role</strong> at Agentic. You'll be a trusted technical advisor on our most complex accounts — the person customers rely on when the answer isn't in the docs yet.</p>
+      <p>As an SA, you own:</p>
+      <ul class="rich-list">
+        <li><strong>Architecture, design, and implementation guidance</strong> for enterprise deployments</li>
+        <li><strong>Datasource onboarding and custom integrations</strong> — getting customer knowledge into Agentic</li>
+        <li><strong>Troubleshooting and remediation</strong> on complicated, high-stakes issues</li>
+        <li><strong>Customer technical enablement</strong> — teaching admins and developers to be self-sufficient</li>
+        <li><strong>Feedback loops to Product and Engineering</strong> — turning field pain into product improvements</li>
+      </ul>
+      <p>This short course walks through your Day 0 setup checklist, how the team works, and a quick culture check. Your progress is saved automatically — you can leave and come back.</p>
+      <div class="panel-actions"><button class="btn primary" data-next>Start the checklist →</button></div>
+    </section>
+
+    <!-- Section 2: Day 0 checklist -->
+    <section class="panel" data-panel="1" hidden>
+      <p class="eyebrow">Section 2</p>
+      <h1>Day 0 checklist</h1>
+      <p>Work through these on your first day. Check each item as you complete it — it's recorded to your training record.</p>
+      <div class="check-group" id="checklist">
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="day1-basics"><span>Completed company Day 1 basics (accounts, laptop, HR)</span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="dev-env"><span>Developer environment setup started (GitHub access, dev onboarding doc)</span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="jira-confluence"><span>Jira and Confluence access verified — found the SA Confluence space</span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="slack-channels"><span>Slack: joined SA team channels</span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="onboarding-guide"><span>Located the SA Onboarding Guide and made a copy of the Onboarding Tracker</span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="buddy"><span>Met/identified your onboarding buddy</span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="call-shadowing"><span>Scheduled first customer call shadowing (Gong access for recordings)</span></label>
+        <label class="check-item"><input type="checkbox" data-kind="checklist" data-slug="internal-portals"><span>Bookmarked internal portals (go/admin, go/debug, go/config, go/portal)</span></label>
+      </div>
+      <div class="panel-actions">
+        <button class="btn" data-prev>← Back</button>
+        <button class="btn primary" data-next>Next: how we work →</button>
+      </div>
+    </section>
+
+    <!-- Section 3: How we work -->
+    <section class="panel" data-panel="2" hidden>
+      <p class="eyebrow">Section 3</p>
+      <h1>How we work</h1>
+      <p>Three expectations that define the SA role at Agentic. Read each and confirm you understand.</p>
+
+      <div class="confirm-card">
+        <h3>Bias for action under ambiguity</h3>
+        <p>SAs operate with high autonomy on complicated accounts. When the path isn't defined, propose one — don't wait for someone to hand you a playbook.</p>
+        <label class="check-item"><input type="checkbox" data-kind="confirm" data-slug="ambiguity"><span>I understand</span></label>
+      </div>
+
+      <div class="confirm-card">
+        <h3>Trusted technical owner</h3>
+        <p>You own outcomes on your accounts, not just break-fix answers. Think repeatably, document patterns, and leave the account healthier than you found it.</p>
+        <label class="check-item"><input type="checkbox" data-kind="confirm" data-slug="trusted-owner"><span>I understand</span></label>
+      </div>
+
+      <div class="confirm-card">
+        <h3>"Make it better"</h3>
+        <p>New hires are expected to improve docs, patterns, and onboarding as they ramp — not just consume them. If something is stale or confusing, fix it.</p>
+        <label class="check-item"><input type="checkbox" data-kind="confirm" data-slug="make-it-better"><span>I understand</span></label>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn" data-prev>← Back</button>
+        <button class="btn primary" data-next>Next: quick check →</button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="panel" data-panel="3" hidden>
+      <p class="eyebrow">Quiz</p>
+      <h1>Agentic culture quick check</h1>
+      <p>Four quick questions. You need 75% to pass — retakes are allowed.</p>
+
+      <div class="quiz-q" data-q="q1">
+        <h3>1. A customer asks for an integration pattern you've never seen. First move?</h3>
+        <label class="radio-item"><input type="radio" name="q1" value="a"><span>Search Agentic and the SA docs for prior art, then propose an approach</span></label>
+        <label class="radio-item"><input type="radio" name="q1" value="b"><span>Tell them it's unsupported</span></label>
+        <label class="radio-item"><input type="radio" name="q1" value="c"><span>Escalate to engineering immediately</span></label>
+        <p class="q-feedback" hidden></p>
+      </div>
+
+      <div class="quiz-q" data-q="q2">
+        <h3>2. You notice the SA onboarding doc has a stale step. What do you do?</h3>
+        <label class="radio-item"><input type="radio" name="q2" value="a"><span>Fix it yourself — "make it better"</span></label>
+        <label class="radio-item"><input type="radio" name="q2" value="b"><span>Mention it in standup</span></label>
+        <label class="radio-item"><input type="radio" name="q2" value="c"><span>Nothing — someone owns docs</span></label>
+        <p class="q-feedback" hidden></p>
+      </div>
+
+      <div class="quiz-q" data-q="q3">
+        <h3>3. How do SAs typically ramp on customer conversations?</h3>
+        <label class="radio-item"><input type="radio" name="q3" value="a"><span>Shadow calls early via Gong recordings and live shadowing</span></label>
+        <label class="radio-item"><input type="radio" name="q3" value="b"><span>Wait until fully ramped before joining any calls</span></label>
+        <label class="radio-item"><input type="radio" name="q3" value="c"><span>Read transcripts only</span></label>
+        <p class="q-feedback" hidden></p>
+      </div>
+
+      <div class="quiz-q" data-q="q4">
+        <h3>4. What's the expectation about using Agentic internally?</h3>
+        <label class="radio-item"><input type="radio" name="q4" value="a"><span>Heavy self-service — search before asking</span></label>
+        <label class="radio-item"><input type="radio" name="q4" value="b"><span>Only for customer questions</span></label>
+        <label class="radio-item"><input type="radio" name="q4" value="c"><span>Optional</span></label>
+        <p class="q-feedback" hidden></p>
+      </div>
+
+      <div class="quiz-result" id="quiz-result" hidden></div>
+
+      <div class="panel-actions">
+        <button class="btn" data-prev>← Back</button>
+        <button class="btn primary" id="submit-quiz">Submit quiz</button>
+        <button class="btn primary" data-next id="quiz-next" hidden>Continue →</button>
+      </div>
+    </section>
+
+    <!-- Finish -->
+    <section class="panel" data-panel="4" hidden>
+      <p class="eyebrow">Wrap up</p>
+      <h1>You're set for Day 0</h1>
+      <div id="finish-summary" class="finish-summary"></div>
+      <p>Hit the button below to record your completion. Welcome to the SA team — now go make it better.</p>
+      <div class="panel-actions">
+        <button class="btn" data-prev>← Back</button>
+        <button class="btn primary" id="finish-btn">Finish course</button>
+      </div>
+      <p class="finish-note" id="finish-note" hidden>Completion recorded. You can close this window.</p>
+    </section>
+  </main>
+</div>
+<script src="course.js"></script>
+</body>
+</html>

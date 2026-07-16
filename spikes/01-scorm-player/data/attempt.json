@@ -1,0 +1,39 @@
+{
+  "savedAt": "2026-07-14T01:48:57.478Z",
+  "cmi": {
+    "comments_from_learner": {},
+    "comments_from_lms": {},
+    "completion_status": "completed",
+    "completion_threshold": "",
+    "credit": "credit",
+    "entry": "resume",
+    "exit": "",
+    "interactions": {},
+    "launch_data": "",
+    "learner_id": "",
+    "learner_name": "",
+    "learner_preference": {
+      "audio_level": "1",
+      "language": "",
+      "delivery_speed": "1",
+      "audio_captioning": "0"
+    },
+    "location": "14",
+    "max_time_allowed": "",
+    "mode": "normal",
+    "objectives": {},
+    "progress_measure": "",
+    "scaled_passing_score": "",
+    "score": {
+      "scaled": "0.2",
+      "raw": "20",
+      "min": "0",
+      "max": "100"
+    },
+    "session_time": "PT33.97S",
+    "success_status": "failed",
+    "suspend_data": "",
+    "time_limit_action": "continue,no message",
+    "total_time": "PT0S"
+  }
+}

@@ -1,0 +1,142 @@
+// Spike uses SQLite for zero-infra; the main build swaps provider to
+// postgresql — the model is identical.
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  agenticSub  String   @unique // stable `sub` claim from Agentic OAuth (spike 03)
+  email     String   @unique
+  name      String?
+  isAdmin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  enrollments Enrollment[]
+  attempts    Attempt[]
+  awards      Award[]
+}
+
+model Course {
+  id         String   @id @default(uuid())
+  title      String
+  schema     String? // e.g. "ADL SCORM 2004 3rd Edition"
+  storageKey String // storage prefix of extracted package
+  launchHref String
+  itemsJson  String? // manifest item tree
+  createdAt  DateTime @default(now())
+
+  pathItems PathItem[]
+  attempts  Attempt[]
+}
+
+model LearningPath {
+  id          String  @id @default(uuid())
+  title       String // doubles as `pathName` for the cert (spike 05)
+  description String?
+
+  items       PathItem[]
+  enrollments Enrollment[]
+  certRules   CertRule[]
+}
+
+model PathItem {
+  id       String  @id @default(uuid())
+  pathId   String
+  courseId String
+  order    Int
+  required Boolean @default(true)
+
+  path   LearningPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  course Course       @relation(fields: [courseId], references: [id])
+
+  @@unique([pathId, order])
+  @@unique([pathId, courseId])
+}
+
+model Enrollment {
+  id          String    @id @default(uuid())
+  userId      String
+  pathId      String
+  enrolledAt  DateTime  @default(now())
+  completedAt DateTime?
+
+  user User         @relation(fields: [userId], references: [id])
+  path LearningPath @relation(fields: [pathId], references: [id])
+
+  @@unique([userId, pathId])
+}
+
+// One row per user × course; full CMI JSON kept for audit, hot fields
+// extracted as columns for queries and rule evaluation.
+model Attempt {
+  id               String    @id @default(uuid())
+  userId           String
+  courseId         String
+  completionStatus String    @default("not attempted") // completed | incomplete | …
+  successStatus    String? // passed | failed
+  scoreScaled      Float?
+  totalTimeSec     Int       @default(0)
+  suspendData      String?
+  cmiJson          String?
+  startedAt        DateTime  @default(now())
+  completedAt      DateTime?
+  updatedAt        DateTime  @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+  @@index([userId, completionStatus])
+}
+
+// Badge rules: COURSE_SET (complete all listed courses) or MILESTONE
+// (stat threshold, e.g. coursesCompleted >= 10).
+model BadgeRule {
+  id            String  @id @default(uuid())
+  name          String
+  kind          String // COURSE_SET | MILESTONE
+  courseIdsJson String? // for COURSE_SET
+  statKey       String? // for MILESTONE, e.g. "coursesCompleted"
+  threshold     Int? // for MILESTONE
+  role          String // badging service params
+  tier          String
+  title         String? // optional one-off name override
+  active        Boolean @default(true)
+
+  awards Award[]
+}
+
+model CertRule {
+  id     String  @id @default(uuid())
+  pathId String
+  role   String
+  tier   String
+  active Boolean @default(true)
+
+  path   LearningPath @relation(fields: [pathId], references: [id])
+  awards Award[]
+}
+
+model Award {
+  id            String   @id @default(uuid())
+  userId        String
+  kind          String // badge | cert
+  badgeRuleId   String?
+  certRuleId    String?
+  credentialId  String   @unique
+  assertionJson String?
+  awardedAt     DateTime @default(now())
+
+  user      User       @relation(fields: [userId], references: [id])
+  badgeRule BadgeRule? @relation(fields: [badgeRuleId], references: [id])
+  certRule  CertRule?  @relation(fields: [certRuleId], references: [id])
+
+  @@unique([userId, badgeRuleId])
+  @@unique([userId, certRuleId])
+}

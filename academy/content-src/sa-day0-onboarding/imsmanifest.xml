@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="sa_day0_onboarding_manifest" version="1.0"
+          xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd
+                              http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 3rd Edition</schemaversion>
+  </metadata>
+  <organizations default="sa_day0_org">
+    <organization identifier="sa_day0_org">
+      <title>Solutions Architect — Day 0 Onboarding</title>
+      <item identifier="sa_day0_item" identifierref="sa_day0_resource">
+        <title>Solutions Architect — Day 0 Onboarding</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="sa_day0_resource" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="course.js"/>
+      <file href="styles.css"/>
+    </resource>
+  </resources>
+</manifest>

@@ -1,0 +1,8 @@
+{
+  "name": "spike-04-storage-adapter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs"
+  }
+}

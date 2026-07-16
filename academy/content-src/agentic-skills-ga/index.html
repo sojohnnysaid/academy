@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentic Skills — From GitHub to Every Seller</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ======= Course chrome ======= -->
+<header class="chrome">
+  <div class="chrome-title">
+    <span class="chrome-logo"><img src="assets/agentic-logo2.svg" alt="Agentic" /></span>
+    <div>
+      <h1>Agentic Skills</h1>
+      <p>From a GitHub repo to every seller's chat — the full Skills journey, now GA</p>
+    </div>
+  </div>
+  <div class="chrome-progress">
+    <span id="score-pill" class="score-pill">0 / 17 pts</span>
+    <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    <span id="progress-pct">0%</span>
+  </div>
+</header>
+
+<nav class="stepper" id="stepper">
+  <button data-section="0" class="active">Why Skills</button>
+  <button data-section="1">1 · Skill Library</button>
+  <button data-section="2">2 · Import from GitHub</button>
+  <button data-section="3">3 · Use It in Chat</button>
+  <button data-section="4">4 · Govern It</button>
+  <button data-section="5">Quiz</button>
+  <button data-section="6">Finish</button>
+</nav>
+
+<main>
+
+<!-- ======= Section 0: Business case ======= -->
+<section class="panel" data-panel="0">
+  <div class="prose">
+    <h2>Why Skills exist</h2>
+    <div class="brief-card">
+      <p><strong>From:</strong> Jordan Lee — VP Sales, Acme Inc<br />
+      <strong>To:</strong> Sales Enablement</p>
+      <p>"Every AE preps accounts differently. Our best rep wrote a killer prep checklist and even open-sourced it as an agent skill on GitHub. I want <em>that exact playbook</em> running for all 200 sellers — in Agentic, where the CRM data and call notes already live. And legal wants controls over what third-party skills people can run."</p>
+    </div>
+    <p><strong>Skills</strong> are repeatable, customizable instructions that Agentic Assistant can follow in any chat. They package domain expertise — account prep, Jira updates, meeting briefs — into a simple <code>SKILL.md</code> file that the Assistant applies automatically or on demand.</p>
+    <p>Since <strong>GA on June 18, 2026</strong>, Skills ship with governance and sharing: admin roles, a draft-to-publish lifecycle, and org-wide distribution. Skills follow the <strong>open agent skills standard</strong>, so compatible skills from OpenAI, Anthropic, Cursor and the open-source world can be imported and tailored to your org.</p>
+    <ul class="task-legend">
+      <li><strong>Skill Library</strong> — tour Settings → Skills, where skills live <em>(3 pts)</em></li>
+      <li><strong>Import from GitHub</strong> — bring in the open-source account-brief skill <em>(4 pts)</em></li>
+      <li><strong>Use It in Chat</strong> — invoke it with a slash command <em>(3 pts)</em></li>
+      <li><strong>Govern It</strong> — admin controls for third-party skills and auto-enable <em>(3 pts)</em></li>
+      <li><strong>Quiz</strong> — four quick questions <em>(4 pts)</em></li>
+    </ul>
+    <button class="btn primary" data-next>Let's go</button>
+  </div>
+</section>
+
+<!-- ======= Section 1: Settings → Skills library ======= -->
+<section class="panel" data-panel="1" hidden>
+  <div class="coach">
+    <p id="coach-1-text"><strong>Step 1:</strong> Skills live in <strong>Settings → Skills</strong>. Open the <strong>Skills</strong> tab, check out the existing skill card, then open the <strong>Add</strong> menu to see the three ways to create one.</p>
+    <span class="coach-count" id="coach-1-count">0 / 3 done</span>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-bar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar" id="urlbar-1">app.agentic.com/settings</span>
+    </div>
+    <div class="agentic-app flat">
+      <aside class="gnav">
+        <div class="gnav-logo"><img class="agentic-mark" src="assets/agentic-logo2.svg" alt="Agentic" /></div>
+        <div class="gnav-items">
+          <div class="gnav-item"><img class="gi" src="assets/compose.svg" alt="" /> New chat</div>
+          <div class="gnav-item"><img class="gi" src="assets/search-2.svg" alt="" /> Search</div>
+          <div class="gnav-item"><img class="gi" src="assets/book-open-4.svg" alt="" /> Library</div>
+          <div class="gnav-item"><img class="gi" src="assets/agent-4.svg" alt="" /> Agents</div>
+          <div class="gnav-item"><img class="gi" src="assets/users-4.svg" alt="" /> People</div>
+        </div>
+        <div class="gnav-spacer"></div>
+        <div class="gnav-user"><span class="avatar">A</span><span>Alex Rivera</span></div>
+      </aside>
+
+      <div class="gmain settings-main">
+        <h2 class="admin-h2">Your settings</h2>
+        <div class="settings-tabs">
+          <span class="settings-tab active" id="tab-preferences">Preferences</span>
+          <span class="settings-tab">Personalization</span>
+          <span class="settings-tab" id="nav-skills" tabindex="0">Skills</span>
+          <span class="settings-tab">Notifications</span>
+          <span class="settings-tab">Connected apps</span>
+        </div>
+
+        <!-- Preferences (landing) -->
+        <div id="settings-home">
+          <p class="admin-sub">Manage your preferences across Agentic. The Skills library is two tabs over.</p>
+        </div>
+
+        <!-- Skills tab -->
+        <div id="skills-library" hidden>
+          <div class="admin-header">
+            <div>
+              <p class="admin-sub" style="margin-top:2px">Repeatable, customizable instructions that Agentic can follow in any chat. <span class="linkish">Learn more</span></p>
+            </div>
+            <div class="add-anchor">
+              <button class="btn primary add-btn" id="add-skill-btn"><img class="gi invert" src="assets/plus.svg" alt="" /> Add</button>
+              <div class="kebab-menu add-menu" id="add-menu" hidden>
+                <button disabled><img class="gi" src="assets/upload.svg" alt="" /> Upload a skill</button>
+                <button id="menu-github"><img class="gi" src="assets/go-link.svg" alt="" /> Import from GitHub <span class="beta-badge">BETA</span></button>
+                <button disabled><img class="gi" src="assets/message-with-sparkles-3.svg" alt="" /> Create with Assistant</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-grid">
+            <div class="skill-card" id="existing-skill" tabindex="0">
+              <div class="skill-card-top">
+                <strong>jira-update-formatter</strong>
+                <span class="skill-card-actions">
+                  <button class="switch on" aria-checked="true" disabled><span class="knob"></span></button>
+                  <button class="kebab" disabled>⋯</button>
+                </span>
+              </div>
+              <p>Standardizes sprint updates so every standup reads the same.</p>
+              <small><span class="avatar sm">P</span> Priya Shah · Shared with Engineering</small>
+            </div>
+            <div class="skill-card" id="new-skill-card" hidden>
+              <div class="skill-card-top">
+                <strong>account-brief <img class="gh-mini" src="assets/github.svg" alt="GitHub" title="Imported from GitHub" /></strong>
+                <span class="skill-card-actions">
+                  <button class="switch" id="enable-skill" aria-checked="false"><span class="knob"></span></button>
+                  <button class="kebab" disabled>⋯</button>
+                </span>
+              </div>
+              <p>Compiles a standardized account prep brief from CRM, email, and call notes.</p>
+              <small><span class="avatar sm">A</span> You · Just now</small>
+            </div>
+          </div>
+          <p class="hint" id="library-hint">One skill so far. Jordan's account-brief playbook isn't here yet — you'll import it from GitHub next.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s1-next" data-next disabled>Continue to GitHub import</button>
+  </div>
+</section>
+
+<!-- ======= Section 2: Import from GitHub ======= -->
+<section class="panel" data-panel="2" hidden>
+  <div class="coach">
+    <p id="coach-2-text"><strong>Step 2:</strong> The playbook lives at <code>github.com/acme-oss/sales-skills</code>. Paste the skill's URL, <strong>Preview</strong> the <code>SKILL.md</code>, <strong>Import</strong> it, then flip the enable switch on your new card.</p>
+    <span class="coach-count" id="coach-2-count">0 / 4 done</span>
+  </div>
+
+  <!-- GitHub repo mock -->
+  <div class="browser-frame" id="github-view">
+    <div class="browser-bar gh">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar">github.com/acme-oss/sales-skills/tree/main/skills/account-brief</span>
+    </div>
+    <div class="github-page">
+      <div class="gh-header"><img class="gh-logo" src="assets/github.svg" alt="" /> <strong>acme-oss / sales-skills</strong> <span class="gh-pill">Public</span></div>
+      <div class="gh-files">
+        <div class="gh-row"><span>📁 skills/account-brief</span><span class="hint">the one Jordan wants</span></div>
+        <div class="gh-row indent"><span>📄 SKILL.md</span><span class="hint">name + description in YAML frontmatter</span></div>
+        <div class="gh-row indent"><span>📄 template.md</span><span class="hint">brief output template</span></div>
+      </div>
+      <pre class="gh-readme"># account-brief
+
+Open agent skills standard compatible. Works with Agentic, Claude, Cursor.
+Compiles account prep: CRM snapshot, open opportunities, recent emails,
+last 3 call summaries, and talking points — in one standardized brief.</pre>
+      <button class="btn" id="copy-gh-url">Copy skill URL</button>
+      <span class="hint" id="gh-copy-hint"></span>
+    </div>
+  </div>
+
+  <!-- Back in Agentic: import modal flow -->
+  <div class="browser-frame" style="margin-top:14px">
+    <div class="browser-bar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar">app.agentic.com/settings/skills</span>
+    </div>
+    <div class="agentic-app flat slim-app">
+      <div class="gmain">
+        <div class="admin-header">
+          <div><h2 class="admin-h2">Skills</h2></div>
+          <button class="btn primary add-btn" id="open-import" disabled><img class="gi invert" src="assets/plus.svg" alt="" /> Add · Import from GitHub</button>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-card dim">
+            <div class="skill-card-top"><strong>jira-update-formatter</strong></div>
+            <p>Standardizes sprint updates.</p>
+          </div>
+          <div class="skill-card" id="imported-card" hidden>
+            <div class="skill-card-top">
+              <strong>account-brief <img class="gh-mini" src="assets/github.svg" alt="" title="Imported from GitHub" /></strong>
+              <span class="skill-card-actions">
+                <button class="switch" id="enable-skill-2" aria-checked="false"><span class="knob"></span></button>
+                <button class="kebab" disabled>⋯</button>
+              </span>
+            </div>
+            <p>Compiles a standardized account prep brief from CRM, email, and call notes.</p>
+            <small><span class="avatar sm">A</span> You · Just now</small>
+          </div>
+        </div>
+        <p class="hint" id="import-hint">Copy the URL from the repo above first — the Add button unlocks once you have it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import modal -->
+  <div class="modal-scrim" id="import-modal" hidden>
+    <div class="modal">
+      <div id="import-step-url">
+        <h3>Import from GitHub</h3>
+        <label class="fld">GitHub URL
+          <input type="text" id="gh-url" placeholder="https://github.com/owner/repo/tree/main/skills/my-skill" />
+        </label>
+        <p class="hint">Imported skills are checked daily for upstream changes.</p>
+        <div class="modal-actions">
+          <button class="btn" id="import-cancel">Cancel</button>
+          <button class="btn primary" id="preview-btn" disabled>Preview</button>
+        </div>
+      </div>
+      <div id="import-step-preview" hidden>
+        <h3>Import from GitHub</h3>
+        <p class="admin-sub">From <code>github.com/acme-oss/sales-skills/tree/main/skills/account-brief</code></p>
+        <div class="preview-split">
+          <div class="preview-tree">
+            <div class="tree-item active">SKILL.md</div>
+            <div class="tree-item">template.md</div>
+          </div>
+          <pre class="preview-code">---
+name: account-brief
+description: Compiles a standardized account
+  prep brief from CRM, email, and call notes.
+---
+When the user asks to prep an account:
+1. Pull the CRM snapshot and open opps
+2. Summarize the last 3 calls + email threads
+3. Fill in template.md with talking points</pre>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" id="preview-back">Back</button>
+          <button class="btn primary" id="import-btn">Import</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="import-toast" hidden>✓ Imported “account-brief”</div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s2-next" data-next disabled>Continue to Chat</button>
+  </div>
+</section>
+
+<!-- ======= Section 3: use in chat ======= -->
+<section class="panel" data-panel="3" hidden>
+  <div class="coach">
+    <p id="coach-3-text"><strong>Step 3:</strong> Time to use it. In the composer, type <strong>/</strong> to open the skill menu, pick <strong>account-brief</strong>, then send the prompt and watch the Assistant follow your imported playbook.</p>
+    <span class="coach-count" id="coach-3-count">0 / 3 done</span>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-bar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar">app.agentic.com/chat</span>
+    </div>
+    <div class="agentic-app flat">
+      <aside class="gnav">
+        <div class="gnav-logo"><img class="agentic-mark" src="assets/agentic-logo2.svg" alt="Agentic" /></div>
+        <div class="gnav-items">
+          <div class="gnav-item active"><img class="gi" src="assets/compose.svg" alt="" /> New chat</div>
+          <div class="gnav-item"><img class="gi" src="assets/search-2.svg" alt="" /> Search</div>
+          <div class="gnav-item"><img class="gi" src="assets/agent-4.svg" alt="" /> Agents</div>
+        </div>
+        <div class="gnav-spacer"></div>
+        <div class="gnav-user"><span class="avatar">A</span><span>Alex Rivera</span></div>
+      </aside>
+      <div class="gmain centered chat-main">
+        <div class="chat-thread" id="chat-thread" hidden>
+          <div class="chat-msg user"><span class="skill-pill-inline"><img class="skill-glyph" src="assets/skill.svg" alt="" /> account-brief</span> prep the Globex renewal</div>
+          <div class="chat-msg assistant">
+            <div class="skill-used"><img class="skill-glyph" src="assets/skill.svg" alt="" /> Used skill: account-brief</div>
+            <div id="assistant-text"></div>
+          </div>
+        </div>
+        <div class="searchbox-wrap wide">
+          <div class="searchbox live">
+            <img class="ci" src="assets/plus.svg" alt="" />
+            <span class="pillbox" id="pillbox"></span>
+            <input id="chat-input" type="text" placeholder="Type / to use a skill" autocomplete="off" />
+            <span class="composer-right">
+              <img class="ci" src="assets/mic-2.svg" alt="" />
+              <button class="send-btn as-btn" id="send-chat" disabled><img src="assets/arrow-up.svg" alt="Send" /></button>
+            </span>
+          </div>
+          <div class="autocomplete" id="skill-dropdown" hidden>
+            <div class="ac-head">Skills</div>
+            <div class="ac-row" id="pick-account-brief"><img class="skill-glyph" src="assets/skill.svg" alt="" /><span><strong>account-brief</strong></span><small class="ac-kind">Imported from GitHub</small></div>
+            <div class="ac-row dim2"><img class="skill-glyph" src="assets/skill.svg" alt="" /><span>jira-update-formatter</span><small class="ac-kind">Shared</small></div>
+            <div class="ac-foot linkish">Manage skills</div>
+          </div>
+        </div>
+        <p class="hint" id="chat-hint">The slash command works at the start of your message — just like the real composer.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s3-next" data-next disabled>Continue to Governance</button>
+  </div>
+</section>
+
+<!-- ======= Section 4: admin governance ======= -->
+<section class="panel" data-panel="4" hidden>
+  <div class="coach">
+    <p id="coach-4-text"><strong>Step 4:</strong> Legal's turn. In <strong>Admin console → Skills</strong>, allow third-party GitHub skills for teammates, then in the <strong>Manage</strong> tab turn on <strong>Auto-enable</strong> so the Assistant can trigger account-brief automatically for every seller.</p>
+    <span class="coach-count" id="coach-4-count">0 / 3 done</span>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-bar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <span class="urlbar" id="urlbar-4">app.agentic.com/admin</span>
+    </div>
+    <div class="agentic-app admin flat">
+      <aside class="gnav admin-nav">
+        <div class="admin-title">Admin console</div>
+        <div class="gnav-item sm">Dashboard</div>
+        <div class="gnav-heading">Platform</div>
+        <div class="gnav-item sm"><img class="gi" src="assets/tool-2.svg" alt="" /> Data sources</div>
+        <div class="gnav-item sm"><img class="gi" src="assets/settings-2.svg" alt="" /> Models</div>
+        <div class="gnav-item sm" id="nav-admin-skills" tabindex="0"><img class="gi" src="assets/skill.svg" alt="" /> Skills</div>
+        <div class="gnav-heading">Users and permissions</div>
+        <div class="gnav-item sm"><img class="gi" src="assets/users-4.svg" alt="" /> User roles</div>
+      </aside>
+      <div class="gmain admin-main">
+        <div id="admin-skills-placeholder">
+          <h2 class="admin-h2">Dashboard</h2>
+          <p class="admin-sub">Skills governance lives under Platform → <strong>Skills</strong> in the left nav.</p>
+        </div>
+
+        <div id="admin-skills-page" hidden>
+          <h2 class="admin-h2">Skills</h2>
+          <p class="admin-sub">Manage settings related to skills.</p>
+
+          <div class="token-tabs">
+            <span class="token-tab active" data-atab="setup" id="setup-tab">Setup</span>
+            <span class="token-tab" data-atab="manage" id="manage-tab" tabindex="0">Manage</span>
+          </div>
+
+          <div id="atab-setup">
+            <div class="gov-card">
+              <strong>Skills in Assistant</strong>
+              <p class="admin-sub">Let teammates in your organization use available skills in assistant</p>
+              <label class="radio"><input type="radio" name="sia" disabled /> Disabled</label>
+              <label class="radio"><input type="radio" name="sia" checked disabled /> Enabled for all teammates</label>
+              <label class="radio"><input type="radio" name="sia" disabled /> Enabled for test group only</label>
+            </div>
+            <div class="gov-card">
+              <strong>Third-party skills</strong>
+              <p class="admin-sub">Control whether teammates can install and run skills authored outside your organization. Allow teammates to import third-party skills from GitHub.</p>
+              <label class="radio"><input type="radio" name="tps" id="tps-disabled" checked /> Disabled</label>
+              <label class="radio"><input type="radio" name="tps" id="tps-enabled" /> Enabled for all teammates</label>
+              <button class="btn primary" id="save-setup" disabled>Save</button>
+              <span class="hint" id="setup-hint"></span>
+            </div>
+          </div>
+
+          <div id="atab-manage" hidden>
+            <input class="admin-search" type="text" placeholder="Search skills" style="margin-bottom:12px" />
+            <div class="token-table">
+              <div class="token-thead skills-cols"><span>Skill</span><span>Owner</span><span>Shared with</span><span>Auto-enable</span></div>
+              <div class="token-trow skills-cols">
+                <span><strong>account-brief</strong><br /><small class="hint">Standardized account prep brief</small></span>
+                <span>Alex Rivera</span>
+                <span>Entire organization</span>
+                <span><button class="switch" id="auto-enable-switch" aria-checked="false" title="Allow Agentic Assistant to automatically trigger this skill when relevant. Teammates can turn it off anytime."><span class="knob"></span></button></span>
+              </div>
+              <div class="token-trow skills-cols dim">
+                <span><strong>jira-update-formatter</strong><br /><small class="hint">Standardizes sprint updates</small></span>
+                <span>Priya Shah</span>
+                <span>Engineering</span>
+                <span><button class="switch" disabled><span class="knob"></span></button></span>
+              </div>
+            </div>
+            <p class="hint" id="manage-hint">Auto-enable lets the Assistant trigger the skill when relevant — teammates can turn it off anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s4-next" data-next disabled>Continue to Quiz</button>
+  </div>
+</section>
+
+<!-- ======= Section 5: Quiz ======= -->
+<section class="panel" data-panel="5" hidden>
+  <div class="coach">
+    <p><strong>Quick quiz.</strong> Four questions, one point each. You get one shot per question.</p>
+    <span class="coach-count" id="coach-5-count">0 / 4 done</span>
+  </div>
+
+  <div class="prose quiz">
+    <div class="quiz-q" data-q="q1" data-answer="b">
+      <p><strong>1.</strong> Where do your personal skills live in the Agentic web app?</p>
+      <button class="quiz-opt" data-opt="a">Admin console → Models</button>
+      <button class="quiz-opt" data-opt="b">Settings → Skills</button>
+      <button class="quiz-opt" data-opt="c">The Agents library only</button>
+      <p class="quiz-feedback" hidden></p>
+    </div>
+    <div class="quiz-q" data-q="q2" data-answer="c">
+      <p><strong>2.</strong> What must a valid <code>SKILL.md</code> start with?</p>
+      <button class="quiz-opt" data-opt="a">A JSON manifest block</button>
+      <button class="quiz-opt" data-opt="b">An HTML comment with the author</button>
+      <button class="quiz-opt" data-opt="c">YAML frontmatter with a name and description</button>
+      <p class="quiz-feedback" hidden></p>
+    </div>
+    <div class="quiz-q" data-q="q3" data-answer="a">
+      <p><strong>3.</strong> How do you explicitly invoke a skill in the chat composer?</p>
+      <button class="quiz-opt" data-opt="a">Type / and pick it from the skill menu</button>
+      <button class="quiz-opt" data-opt="b">@-mention the skill's creator</button>
+      <button class="quiz-opt" data-opt="c">Paste the GitHub URL into the message</button>
+      <p class="quiz-feedback" hidden></p>
+    </div>
+    <div class="quiz-q" data-q="q4" data-answer="b">
+      <p><strong>4.</strong> With Skills GA (June 18, 2026), how do admins control skills authored outside the org?</p>
+      <button class="quiz-opt" data-opt="a">They can't — any GitHub skill always runs</button>
+      <button class="quiz-opt" data-opt="b">The Third-party skills setting in Admin console → Skills</button>
+      <button class="quiz-opt" data-opt="c">By deleting the GitHub connector</button>
+      <p class="quiz-feedback" hidden></p>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="btn" data-prev>Back</button>
+    <button class="btn primary" id="s5-next" data-next disabled>Continue to Finish</button>
+  </div>
+</section>
+
+<!-- ======= Section 6: Finish ======= -->
+<section class="panel" data-panel="6" hidden>
+  <div class="prose">
+    <h2>Course complete</h2>
+    <div id="finish-summary" class="finish-summary"></div>
+    <p>You walked the full Skills journey: the library at <strong>Settings → Skills</strong>, importing an open-standard skill from GitHub, invoking it with <strong>/</strong> in chat, and governing third-party skills and auto-enable from <strong>Admin console → Skills</strong> — everything that made the June 2026 GA matter for a real sales org.</p>
+    <button class="btn primary" id="finish-btn">Submit &amp; finish</button>
+    <p id="finish-note" class="hint" hidden>✓ Results sent to the LMS. You can close this window.</p>
+  </div>
+</section>
+
+</main>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<script src="course.js"></script>
+</body>
+</html>
